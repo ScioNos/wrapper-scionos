@@ -1,4 +1,7 @@
-# Technical reference — wrapper-scioNos 8.1.0
+# Technical reference — wrapper-scioNos 8.1.1
+
+> This reference describes the unreleased 8.1.1 source. The published installation examples below still install 8.1.0.
+
 
 [Back to the getting-started README](../README.md)
 
@@ -42,7 +45,7 @@ To use the GitHub archive, download [wrapper-scionos-8.1.0.tgz](https://github.c
 npx --prefix . --yes --package ./wrapper-scionos-8.1.0.tgz wrapper-scionos --service routerlab --lang en
 ```
 
-To try 8.1.0 from source, run `npm ci` and `npm start` from the repository root. The installed commands `wrapper-scionos` and `scionos` are equivalent.
+To try 8.1.1 from source, run `npm ci` and `npm start` from the repository root. The installed commands `wrapper-scionos` and `scionos` are equivalent.
 
 ## Structured terminal console
 

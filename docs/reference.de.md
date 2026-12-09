@@ -1,4 +1,7 @@
-# Technische Referenz — wrapper-scioNos 8.1.0
+# Technische Referenz — wrapper-scioNos 8.1.1
+
+> Diese Referenz beschreibt den unveröffentlichten Quellstand 8.1.1. Die folgenden Installationsbeispiele installieren weiterhin die veröffentlichte Version 8.1.0.
+
 
 [Zurück zur Einstiegsanleitung](../README.de.md)
 
@@ -42,7 +45,7 @@ Für das GitHub-Archiv laden Sie [wrapper-scionos-8.1.0.tgz](https://github.com/
 npx --prefix . --yes --package ./wrapper-scionos-8.1.0.tgz wrapper-scionos --service routerlab --lang de
 ```
 
-Um Version 8.1.0 aus den Quellen zu testen, führen Sie `npm ci` und `npm start` im Stammverzeichnis des Repositorys aus. Die installierten Befehle `wrapper-scionos` und `scionos` sind gleichwertig.
+Um Version 8.1.1 aus den Quellen zu testen, führen Sie `npm ci` und `npm start` im Stammverzeichnis des Repositorys aus. Die installierten Befehle `wrapper-scionos` und `scionos` sind gleichwertig.
 
 ## Strukturierte Terminalkonsole
 

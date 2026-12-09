@@ -56,7 +56,7 @@ npx wrapper-scionos@8.1.0 --service routerlab --lang en
 
 Accept npm's package installation prompt if it appears. This runs the published **8.1.0** package without a global installation.
 
-The **Special** strategy for Claude Code on standard RouterLab combines GPT 6.2 Astra, GPT 6.2 Sol, GPT 6.1 Terra, and DeepSeek V4.1 Flash. To launch it directly, run `npx wrapper-scionos@8.1.0 claude --strategy special --lang en`. [8.1.0 reference](./docs/reference.md#model-routing).
+The **Special** strategy for Claude Code on standard RouterLab combines GPT 6.2 Astra, GPT 6.2 Sol, GPT 6.1 Terra, and DeepSeek V4.1 Flash. In the unreleased 8.1.1 source, run `npm start -- claude --strategy special --lang en`. [8.1.1 source reference](./docs/reference.md#model-routing).
 
 ### 2. Connect your RouterLab account
 

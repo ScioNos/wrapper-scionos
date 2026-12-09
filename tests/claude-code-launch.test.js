@@ -10,7 +10,7 @@ const SUPPORTED_CLAUDE = {
 };
 
 test('Claude Code starts Special with the GPT role mapping and DeepSeek as default subagent', async () => {
-  const models = ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'deepseek-v4.1-flash'];
+  const models = ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'deepseek-v4.1-flash-1017'];
   const options = {
     serviceValue: 'routerlab', strategyValue: 'special', token: 'test-token-with-enough-length',
     noPrompt: true, claudeArgs: [],
@@ -29,15 +29,15 @@ test('Claude Code starts Special with the GPT role mapping and DeepSeek as defau
   const prepared = await launchClaudeCode({ ...options, prepareOnly: true }, dependencies);
   const family = prepared.families.find(({ value }) => value === 'special');
   assert.equal(family.disabled, false);
-  assert.equal(family.defaultSubagent, 'deepseek-v4.1-flash');
+  assert.equal(family.defaultSubagent, 'deepseek-v4.1-flash-1017');
   assert.ok(prepared.subagents.includes(family.defaultSubagent));
 
   await launchClaudeCode(options, dependencies);
   assert.equal(childEnv.ANTHROPIC_DEFAULT_FABLE_MODEL, 'gpt-6.2-astra');
   assert.equal(childEnv.ANTHROPIC_DEFAULT_OPUS_MODEL, 'gpt-6.2-sol');
   assert.equal(childEnv.ANTHROPIC_DEFAULT_SONNET_MODEL, 'gpt-6.1-terra');
-  assert.equal(childEnv.ANTHROPIC_DEFAULT_HAIKU_MODEL, 'deepseek-v4.1-flash');
-  assert.equal(childEnv.CLAUDE_CODE_SUBAGENT_MODEL, 'deepseek-v4.1-flash');
+  assert.equal(childEnv.ANTHROPIC_DEFAULT_HAIKU_MODEL, 'deepseek-v4.1-flash-1017');
+  assert.equal(childEnv.CLAUDE_CODE_SUBAGENT_MODEL, 'deepseek-v4.1-flash-1017');
 });
 
 test('Trial launches only its new model mapping and fixes its subagent to the Trial route', async () => {

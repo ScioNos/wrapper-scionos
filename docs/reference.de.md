@@ -161,11 +161,11 @@ Der Wrapper verwendet die Schnittmenge aus Dienst-Allowlist und der geprüften A
 | `claude-gpt` | `gpt-6-astra` | `gpt-5.6-luna` | `gpt-5.6-terra` | `gpt-5.6-sol` |
 | `divers` | `deepseek-v4.1-flash` | `gemini-3.8-flash` | `glm-5.3` | `glm-5.3-flash` |
 
-Für `routerlab` gibt es die Familien Claude, AWS Claude, OpenAI GPT, Open Source und Trial. Claude Native verwendet `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5` und `claude-haiku-5-5`, mit Haiku 5.5 als Standard-Subagent. Diese Strategie benötigt Claude Code `>=2.1.293`; die CI prüft mit `2.1.296`. OpenAI GPT verwendet `gpt-6.2-astra` für Fable, `gpt-6.2-sol` für Opus, `gpt-6.1-terra` für Sonnet sowie `gpt-6-luna` für Haiku und den Standard-Subagent. Open Source verwendet `deepseek-v4.1-flash` für Fable, `glm-5.3` für Sonnet, `glm-5.3-flash` für Haiku und den Standard-Subagent sowie `kimi-k3.1-pro` für Opus. Trial umfasst `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial` und `MiniMax-M3-trial`; sein Claude-Code-Subagent ist fest auf `deepseek-v4.1-flash-trial` eingestellt.
+Für `routerlab` gibt es die Familien Claude, AWS Claude, OpenAI GPT, Open Source und Trial. Claude Native verwendet `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5` und `claude-haiku-5-5`, mit Haiku 5.5 als Standard-Subagent. Diese Strategie benötigt Claude Code `>=2.1.293`; die CI prüft mit `2.1.296`. OpenAI GPT verwendet `gpt-6.2-astra` für Fable, `gpt-6.2-sol` für Opus, `gpt-6.1-terra` für Sonnet sowie `gpt-6-luna` für Haiku und den Standard-Subagent. Open Source verwendet `deepseek-v4.1-flash-1017` für Fable, `glm-5.3` für Sonnet, `glm-5.3-flash` für Haiku und den Standard-Subagent sowie `kimi-k3.1-pro` für Opus. Trial umfasst `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial` und `MiniMax-M3-trial`; sein Claude-Code-Subagent ist fest auf `deepseek-v4.1-flash-trial` eingestellt.
 
 Claude über AWS verwendet `aws-claude-opus-5-5`, `aws-claude-sonnet-5-5` und `aws-claude-haiku-5-5`. Der Standard-Subagent ist AWS Haiku 5.5. Diese Strategie benötigt Claude Code `>=2.1.284`.
 
-Bei RouterLab Standard verwendet die Claude-Code-Strategie **Special** `gpt-6.2-astra` für Fable, `gpt-6.2-sol` für Opus, `gpt-6.1-terra` für Sonnet und `deepseek-v4.1-flash` für Haiku und den Standard-Subagent. Der Direktstart erfolgt mit `wrapper-scionos claude --strategy special`.
+Bei RouterLab Standard verwendet die Claude-Code-Strategie **Special** `gpt-6.2-astra` für Fable, `gpt-6.2-sol` für Opus, `gpt-6.1-terra` für Sonnet und `deepseek-v4.1-flash-1017` für Haiku und den Standard-Subagent. Der Direktstart erfolgt mit `wrapper-scionos claude --strategy special`.
 
 ### Codex CLI
 
@@ -174,13 +174,13 @@ wrapper-scionos codex launch --service routerlab
 wrapper-scionos codex launch --service llm
 ```
 
-Auf `routerlab` wählen Sie beim interaktiven Start zuerst **OpenAI GPT-6**, **Open Source** oder **Trial**. Danach startet Codex mit dem temporären geprüften Katalog dieser Familie. Der native `/model`-Selektor wechselt Modelle innerhalb der gewählten Familie. Die bevorzugten Modelle sind `gpt-6.2-sol`, `deepseek-v4.1-flash` und `deepseek-v4.1-flash-trial`; fehlt das bevorzugte Modell, verlangt der interaktive Modus eine explizite Auswahl aus den verfügbaren Modellen, auch bei nur einem Modell. Nicht interaktiv wird der Start mit einem Hinweis auf `--model <id>` abgebrochen. Ein nicht verfügbares explizites Modell führt immer zu einem Fehler.
+Auf `routerlab` wählen Sie beim interaktiven Start zuerst **OpenAI GPT-6**, **Open Source** oder **Trial**. Danach startet Codex mit dem temporären geprüften Katalog dieser Familie. Der native `/model`-Selektor wechselt Modelle innerhalb der gewählten Familie. Die bevorzugten Modelle sind `gpt-6.2-sol`, `deepseek-v4.1-flash-1017` und `deepseek-v4.1-flash-trial`; fehlt das bevorzugte Modell, verlangt der interaktive Modus eine explizite Auswahl aus den verfügbaren Modellen, auch bei nur einem Modell. Nicht interaktiv wird der Start mit einem Hinweis auf `--model <id>` abgebrochen. Ein nicht verfügbares explizites Modell führt immer zu einem Fehler.
 
 Ohne gewählte Familie ist der RouterLab-Standard **`gpt-6.2-sol`**. Der Dienst `llm` behält **`gpt-5.6-sol`**. Die strukturierte Konsole bereitet Familie und Modell vor; das lineare Menü behält den direkten Start. Explizite Modelle und diese Dienststandards müssen entdeckt und autorisiert sein. Mit `--strategy claude-gpt|open-source|trial` wählen Sie eine RouterLab-Familie in der Befehlszeile, mit `--model` ein genaues Modell.
 
 | Dienst | Allowlist |
 | --- | --- |
-| `routerlab` | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`, `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial`, `MiniMax-M3-trial` |
+| `routerlab` | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, `deepseek-v4.1-flash-1017`, `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`, `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial`, `MiniMax-M3-trial` |
 | `llm` | `gpt-5.6-sol`, `gpt-6-astra`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gemini-3.8-flash`, `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash` |
 
 Der Katalog ist temporär, enthält keine Zugangsdaten und wird nach dem Kindprozess gelöscht. Die veralteten Optionen `--direct`, `--proxy` und `--transport` wurden entfernt, da direkter Zugriff jetzt der einzige Codex-Transport ist.

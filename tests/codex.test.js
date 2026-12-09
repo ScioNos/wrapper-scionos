@@ -28,7 +28,7 @@ test('Codex allowlists stay service-scoped', () => {
     'gpt-6.2-sol',
     'gpt-6.1-terra',
     'gpt-6-luna',
-    'deepseek-v4.1-flash',
+    'deepseek-v4.1-flash-1017',
     'glm-5.3',
     'glm-5.3-flash',
     'kimi-k3.1-pro',

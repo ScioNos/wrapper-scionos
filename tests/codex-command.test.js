@@ -30,14 +30,14 @@ test('Codex availability is the allowlist/discovery intersection in allowlist or
       'gpt-6.2-sol',
       'gpt-6.1-terra',
       'gpt-6-luna',
-      'deepseek-v4.1-flash',
+      'deepseek-v4.1-flash-1017',
       'gemini-3.8-flash',
       'minimax-m3',
       'kimi-k3',
       'qwen3.8-max',
       'kimi-k3.1-pro',
     ]),
-    ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna', 'deepseek-v4.1-flash', 'kimi-k3.1-pro'],
+    ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna', 'deepseek-v4.1-flash-1017', 'kimi-k3.1-pro'],
   );
   assert.deepEqual(
     availableCodexModels('llm', [
@@ -62,10 +62,10 @@ test('Codex availability is the allowlist/discovery intersection in allowlist or
     ],
   );
   assert.deepEqual(availableCodexModelFamilies('routerlab', [
-    'gpt-6.2-astra', 'gpt-6.1-terra', 'gpt-5.6-sol', 'deepseek-v4.1-flash', 'glm-5.3', 'glm-5.3-flash', 'qwen3.8-max', 'kimi-k3.1-pro',
+    'gpt-6.2-astra', 'gpt-6.1-terra', 'gpt-5.6-sol', 'deepseek-v4.1-flash-1017', 'glm-5.3', 'glm-5.3-flash', 'qwen3.8-max', 'kimi-k3.1-pro',
   ]).map((family) => [family.value, family.models.map(({ model }) => model)]), [
     ['claude-gpt', ['gpt-6.2-astra', 'gpt-6.1-terra']],
-    ['open-source', ['deepseek-v4.1-flash', 'glm-5.3', 'glm-5.3-flash', 'kimi-k3.1-pro']],
+    ['open-source', ['deepseek-v4.1-flash-1017', 'glm-5.3', 'glm-5.3-flash', 'kimi-k3.1-pro']],
   ]);
 });
 

@@ -25,7 +25,7 @@ export const CODEX_ROUTERLAB_MODEL_GROUPS = [
     value: 'open-source',
     name: 'Open Source',
     description: '',
-    defaultModel: 'deepseek-v4.1-flash',
+    defaultModel: 'deepseek-v4.1-flash-1017',
     models: [...OPEN_SOURCE_MODELS],
   },
   {
@@ -79,6 +79,10 @@ const CODEX_MODEL_METADATA = {
     description: 'GPT 6 Astra',
   },
   'deepseek-v4.1-flash': {
+    displayName: 'DeepSeek V4.1 Flash',
+    description: 'DeepSeek V4.1 Flash',
+  },
+  'deepseek-v4.1-flash-1017': {
     displayName: 'DeepSeek V4.1 Flash',
     description: 'DeepSeek V4.1 Flash',
   },

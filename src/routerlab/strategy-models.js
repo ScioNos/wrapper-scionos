@@ -473,6 +473,7 @@ const CODEX_DISPLAY_NAMES = new Map([
   ['grok-4.6', 'Grok 4.6'],
   ['gemini-3.7-flash', 'Gemini 3.7 Flash'],
   ['deepseek-v4.1-flash', 'DeepSeek V4.1 Flash'],
+  ['deepseek-v4.1-flash-1017', 'DeepSeek V4.1 Flash'],
   ['glm-5.3', 'GLM 5.3'],
   ['glm-5.3-flash', 'GLM 5.3 Flash'],
   ['hy4-preview', 'HY4 Preview'],

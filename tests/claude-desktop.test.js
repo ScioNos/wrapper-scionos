@@ -155,7 +155,7 @@ test('Claude Desktop default local mapping exposes the selected RouterLab catalo
   assert.equal(routes.some((route) => route.strategyValue === 'open-source' && route.routeId === 'claude-lm5.3' && route.upstreamModel === 'glm-5.3' && route.labelOverride === 'glm-5.3' && !Object.hasOwn(route, 'supports1m')), true);
   assert.equal(routes.some((route) => route.routeId === 'claude-lm5.3-flash' && route.upstreamModel === 'glm-5.3-flash' && route.labelOverride === 'glm-5.3-flash' && !Object.hasOwn(route, 'supports1m')), true);
   assert.equal(routes.some((route) => route.routeId === 'claude-kim3.1-pro' && route.upstreamModel === 'kimi-k3.1-pro'), true);
-  assert.equal(routes.some((route) => route.strategyValue === 'open-source' && route.routeId === 'claude-fable-5-open-source' && route.upstreamModel === 'deepseek-v4.1-flash'), true);
+  assert.equal(routes.some((route) => route.strategyValue === 'open-source' && route.routeId === 'claude-fable-5-open-source' && route.upstreamModel === 'deepseek-v4.1-flash-1017'), true);
   assert.equal(new Set(routes.map((route) => route.routeId)).size, routes.length);
 
   const llmRoutes = modelRoutesForDesktopMapping('llm');

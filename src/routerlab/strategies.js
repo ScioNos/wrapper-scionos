@@ -5,7 +5,7 @@ export const LEGACY_AWS_HAIKU_MODEL_ID = 'aws-claude-haiku-5.5';
 export const ROUTERLAB_CLAUDE_CODE_SUBAGENT_MODEL = AWS_HAIKU_MODEL_ID;
 export const LLM_CLAUDE_CODE_SUBAGENT_MODEL = 'claude-haiku-4-5';
 export const KIMI_K31_PRO_MODEL = 'kimi-k3.1-pro';
-const DEEPSEEK_FLASH_MODEL = 'deepseek-v4.1-flash';
+const DEEPSEEK_FLASH_MODEL = 'deepseek-v4.1-flash-1017';
 const OPEN_SOURCE_MODEL_MAP = Object.freeze({
   fable: DEEPSEEK_FLASH_MODEL,
   haiku: 'glm-5.3-flash',

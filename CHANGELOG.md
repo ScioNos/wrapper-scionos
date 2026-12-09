@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## 8.1.1 - Unreleased
+
+### Fixed
+
+- Align RouterLab Open Source and Special with `deepseek-v4.1-flash-1017`, while preserving the `llm` service model identifier.
+- Migrate existing managed Claude Desktop profiles to the updated RouterLab model route.
+
 ## 8.1.0 - 2026-11-24
 
 ### Added

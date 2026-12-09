@@ -155,7 +155,7 @@ test('Claude Desktop default local mapping exposes the selected RouterLab catalo
   assert.equal(routes.some((route) => route.strategyValue === 'open-source' && route.routeId === 'claude-lm5.3' && route.upstreamModel === 'glm-5.3' && route.labelOverride === 'glm-5.3' && !Object.hasOwn(route, 'supports1m')), true);
   assert.equal(routes.some((route) => route.routeId === 'claude-lm5.3-flash' && route.upstreamModel === 'glm-5.3-flash' && route.labelOverride === 'glm-5.3-flash' && !Object.hasOwn(route, 'supports1m')), true);
   assert.equal(routes.some((route) => route.routeId === 'claude-kim3.1-pro' && route.upstreamModel === 'kimi-k3.1-pro'), true);
-  assert.equal(routes.some((route) => route.strategyValue === 'open-source' && route.routeId === 'claude-fable-5-open-source' && route.upstreamModel === 'deepseek-v4.1-flash'), true);
+  assert.equal(routes.some((route) => route.strategyValue === 'open-source' && route.routeId === 'claude-fable-5-open-source' && route.upstreamModel === 'deepseek-v4.1-flash-1017'), true);
   assert.equal(new Set(routes.map((route) => route.routeId)).size, routes.length);
 
   const llmRoutes = modelRoutesForDesktopMapping('llm');
@@ -441,6 +441,26 @@ test('Claude Desktop status distinguishes healthy, unapplied, and corrupt profil
   assert.deepEqual(corrupt.issues, ['profile_invalid', 'profile_not_applied']);
 });
 
+test('Claude Desktop accepts the previous DeepSeek route in a single-strategy profile', (t) => {
+  const dir = fs.mkdtempSync(path.join(process.cwd(), '.test-desktop-deepseek-upgrade-'));
+  t.after(() => removeTestDirectory(dir, process.cwd()));
+  const paths = {
+    normalConfigPath: path.join(dir, 'normal.json'),
+    threepConfigPath: path.join(dir, 'threep.json'),
+    configLibraryPath: dir,
+    profilePath: path.join(dir, 'profile.json'),
+    metaPath: path.join(dir, '_meta.json'),
+  };
+  const oldRoute = {
+    routeId: 'claude-fable-5',
+    upstreamModel: 'deepseek-v4.1-flash',
+    labelOverride: 'deepseek-v4.1-flash',
+  };
+  applyProxyClaudeDesktop({ serviceValue: 'routerlab', strategyValue: 'open-source',
+    routes: [oldRoute], gatewayToken: LOCAL_TOKEN, dryRun: false, paths });
+  assert.deepEqual(readClaudeDesktopProxyCredential(paths).metadata.routes, [oldRoute]);
+});
+
 test('starting the Desktop proxy updates a managed profile with previous model routes', async (t) => {
   const dir = fs.mkdtempSync(path.join(process.cwd(), '.test-desktop-model-upgrade-'));
   t.after(() => removeTestDirectory(dir, process.cwd()));
@@ -456,12 +476,14 @@ test('starting the Desktop proxy updates a managed profile with previous model r
     { routeId: 'claude-6-astra', upstreamModel: 'gpt-6-astra', labelOverride: 'gpt-6-astra' },
     { routeId: 'claude-6.1-sol', upstreamModel: 'gpt-6.1-sol', labelOverride: 'gpt-6.1-sol' },
     { routeId: 'claude-wen3.8-max', upstreamModel: 'qwen3.8-max', labelOverride: 'qwen3.8-max' },
+    { routeId: 'claude-fable-5-open-source', upstreamModel: 'deepseek-v4.1-flash', labelOverride: 'Open Source - deepseek-v4.1-flash' },
   ];
   const refreshedRoutes = [
     { routeId: 'aws-claude-haiku-5-5', upstreamModel: 'aws-claude-haiku-5-5', labelOverride: 'aws-claude-haiku-5-5' },
     { routeId: 'claude-6.2-astra', upstreamModel: 'gpt-6.2-astra', labelOverride: 'gpt-6.2-astra' },
     { routeId: 'claude-6.2-sol', upstreamModel: 'gpt-6.2-sol', labelOverride: 'gpt-6.2-sol' },
     { routeId: 'claude-kim3.1-pro', upstreamModel: 'kimi-k3.1-pro', labelOverride: 'kimi-k3.1-pro' },
+    { routeId: 'claude-fable-5-open-source', upstreamModel: 'deepseek-v4.1-flash-1017', labelOverride: 'Open Source - deepseek-v4.1-flash-1017' },
   ];
   applyProxyClaudeDesktop({
     serviceValue: 'routerlab',

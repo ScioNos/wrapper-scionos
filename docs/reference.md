@@ -1,4 +1,7 @@
-# Technical reference — wrapper-scioNos 8.1.0
+# Technical reference — wrapper-scioNos 8.1.1
+
+> This reference describes the unreleased 8.1.1 source. The published installation examples below still install 8.1.0.
+
 
 [Back to the getting-started README](../README.md)
 
@@ -42,7 +45,7 @@ To use the GitHub archive, download [wrapper-scionos-8.1.0.tgz](https://github.c
 npx --prefix . --yes --package ./wrapper-scionos-8.1.0.tgz wrapper-scionos --service routerlab --lang en
 ```
 
-To try 8.1.0 from source, run `npm ci` and `npm start` from the repository root. The installed commands `wrapper-scionos` and `scionos` are equivalent.
+To try 8.1.1 from source, run `npm ci` and `npm start` from the repository root. The installed commands `wrapper-scionos` and `scionos` are equivalent.
 
 ## Structured terminal console
 
@@ -171,11 +174,11 @@ The wrapper uses the intersection of the service allowlist and the verified `GET
 
 The `llm` sub-agent picker supports `claude-haiku-4-5`, `glm-5.3-flash`, `deepseek-v4.1-flash` and `gpt-5.6-luna` when discovered and authorized.
 
-For `routerlab`, Claude Code offers Claude Native, AWS Claude, OpenAI GPT, Open Source and Trial strategies. Claude Native uses `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5`, with Haiku 5.5 as its default subagent. This strategy requires Claude Code `>=2.1.293`; CI validates with `2.1.296`. OpenAI GPT uses `gpt-6.2-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `gpt-6-luna` for Haiku and the default subagent. Open Source includes `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash` and `kimi-k3.1-pro`. It uses DeepSeek for Fable, GLM Flash for Haiku and the default subagent, GLM for Sonnet, and Kimi K3.1 Pro for Opus. Trial includes `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial` and `MiniMax-M3-trial`; Claude Code fixes its subagent to `deepseek-v4.1-flash-trial`.
+For `routerlab`, Claude Code offers Claude Native, AWS Claude, OpenAI GPT, Open Source and Trial strategies. Claude Native uses `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5`, with Haiku 5.5 as its default subagent. This strategy requires Claude Code `>=2.1.293`; CI validates with `2.1.296`. OpenAI GPT uses `gpt-6.2-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `gpt-6-luna` for Haiku and the default subagent. Open Source includes `deepseek-v4.1-flash-1017`, `glm-5.3`, `glm-5.3-flash` and `kimi-k3.1-pro`. It uses DeepSeek for Fable, GLM Flash for Haiku and the default subagent, GLM for Sonnet, and Kimi K3.1 Pro for Opus. Trial includes `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial` and `MiniMax-M3-trial`; Claude Code fixes its subagent to `deepseek-v4.1-flash-trial`.
 
 AWS Claude uses `aws-claude-opus-5-5`, `aws-claude-sonnet-5-5` and `aws-claude-haiku-5-5`. Its default subagent is AWS Haiku 5.5. This strategy requires Claude Code `>=2.1.284`.
 
-On standard RouterLab, the **Special** Claude Code strategy uses `gpt-6.2-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `deepseek-v4.1-flash` for Haiku and the default subagent. To launch it directly, run `wrapper-scionos claude --strategy special`.
+On standard RouterLab, the **Special** Claude Code strategy uses `gpt-6.2-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `deepseek-v4.1-flash-1017` for Haiku and the default subagent. To launch it directly, run `wrapper-scionos claude --strategy special`.
 
 ### Codex CLI
 
@@ -186,13 +189,13 @@ wrapper-scionos codex launch --service routerlab
 wrapper-scionos codex launch --service llm
 ```
 
-On `routerlab`, interactive launch first selects **OpenAI GPT-6**, **Open Source**, or **Trial**, then opens Codex with that family's temporary verified catalogue. The native `/model` selector changes models within the selected family. Preferred family defaults are `gpt-6.2-sol`, `deepseek-v4.1-flash`, and `deepseek-v4.1-flash-trial`; if a family’s preferred model is unavailable, interactive mode requires an explicit choice from its available models, even when only one remains. Non-interactive mode fails with instructions to provide `--model <id>`. An explicit unavailable model always fails.
+On `routerlab`, interactive launch first selects **OpenAI GPT-6**, **Open Source**, or **Trial**, then opens Codex with that family's temporary verified catalogue. The native `/model` selector changes models within the selected family. Preferred family defaults are `gpt-6.2-sol`, `deepseek-v4.1-flash-1017`, and `deepseek-v4.1-flash-trial`; if a family’s preferred model is unavailable, interactive mode requires an explicit choice from its available models, even when only one remains. Non-interactive mode fails with instructions to provide `--model <id>`. An explicit unavailable model always fails.
 
 Without a selected family, the RouterLab launch default is **`gpt-6.2-sol`**. The RouterLab LLM default remains **`gpt-5.6-sol`**. The structured console prepares its family and model; the linear menu retains its direct launch. Explicit models and these service defaults must be discovered and authorized. Use `--strategy claude-gpt|open-source|trial` to select a RouterLab family from the command line, or `--model` for an exact model.
 
 | Service | Allowlist |
 | --- | --- |
-| `routerlab` | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`, `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial`, `MiniMax-M3-trial` |
+| `routerlab` | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, `deepseek-v4.1-flash-1017`, `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`, `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial`, `MiniMax-M3-trial` |
 | `llm` | `gpt-5.6-sol`, `gpt-6-astra`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gemini-3.8-flash`, `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash` |
 
 The catalogue is written to a temporary startup file, contains no credentials, and is deleted after the child process exits. The removed `--direct`, `--proxy` and `--transport` options are no longer supported because direct access is now the only Codex transport.

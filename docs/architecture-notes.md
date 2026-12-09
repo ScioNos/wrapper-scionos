@@ -44,7 +44,7 @@ The native RouterLab Claude strategy is launchable when discovery reports `claud
 
 The RouterLab AWS strategy requires `aws-claude-opus-5-5`, `aws-claude-sonnet-5-5`, and `aws-claude-haiku-5-5`. It maps Opus, Sonnet, Haiku and the default subagent to the AWS 5.5 routes. Claude Code 2.1.284 or newer is required before proxy or child startup.
 
-The `special` strategy is available in Claude Code on standard RouterLab. It requires `gpt-6.2-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `deepseek-v4.1-flash` for Haiku and the default subagent. Users can override the subagent with an available model from the Claude Code service allowlist.
+The `special` strategy is available in Claude Code on standard RouterLab. It requires `gpt-6.2-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `deepseek-v4.1-flash-1017` for Haiku and the default subagent. Users can override the subagent with an available model from the Claude Code service allowlist.
 
 Service bases are fixed before credential use. `ANTHROPIC_BASE_URL` and service-specific base URL variables are ignored with a credential-free warning. `ANTHROPIC_AUTH_TOKEN` remains a deprecated input-token fallback. Claude Code preserves environment-before-storage token precedence and emits a credential-free warning when both token sources are present. `--token` is rejected for Claude Code before launch because process command lines are externally observable.
 

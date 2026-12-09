@@ -41,6 +41,7 @@ const PREVIOUS_ROUTERLAB_DESKTOP_MODELS = new Map([
   [ROUTERLAB_GPT_ASTRA_MODEL, 'gpt-6-astra'],
   [ROUTERLAB_GPT_SOL_MODEL, 'gpt-6.1-sol'],
   [KIMI_K31_PRO_MODEL, 'qwen3.8-max'],
+  ['deepseek-v4.1-flash-1017', 'deepseek-v4.1-flash'],
 ]);
 
 export function isClaudeDesktopSupportedPlatform(platform = process.platform) {
@@ -654,10 +655,14 @@ function isValidWrapperMetadata(meta) {
     for (const route of configuredRoutes) {
       const previousModel = PREVIOUS_ROUTERLAB_DESKTOP_MODELS.get(route.upstreamModel);
       if (!previousModel) continue;
-      const previousRouteId = desktopRouteIdForStrategyModel(route.role, previousModel);
-      configured.set(`${previousRouteId}\0${previousModel}`, {
-        labelOverride: desktopLabelForStrategyModel(previousModel),
-      });
+      const strategy = route.strategyValue ? findStrategy(route.strategyValue, service.value) : null;
+      const previousRouteId = desktopRouteIdForStrategyModel(
+        route.role, previousModel, route.strategyValue ? desktopRouteSuffix(route.strategyValue) : null,
+      );
+      const labelOverride = strategy
+        ? desktopLabelForDesktopMapping(strategy.selectionName ?? strategy.name ?? route.strategyValue, previousModel)
+        : desktopLabelForStrategyModel(previousModel);
+      configured.set(`${previousRouteId}\0${previousModel}`, { labelOverride });
     }
   }
   return meta.routes.every((route) => {

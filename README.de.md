@@ -44,6 +44,8 @@ Vor dem ersten Start benötigen Sie:
 
 Der Wrapper läuft unter Windows, macOS und Linux. Codex App benötigt Windows oder macOS; für Claude Desktop unter Linux gelten zusätzliche Voraussetzungen. Siehe [genaue Versionen und Plattformvoraussetzungen](./docs/reference.de.md#voraussetzungen).
 
+> **Noch keinen RouterLab-Schlüssel?** Starten Sie zuerst die kostenlose Testphase: 7 Tage, 1'000'000 Tokens pro Tag, keine Kreditkarte — https://routerlab.ch/de/trial. Bestätigen Sie Ihre E-Mail, um die Testphase zu aktivieren, erstellen Sie einen API-Schlüssel und kehren Sie dann zu Schritt 1 zurück. Mit einem Testkonto wählen Sie in Schritt 3 **Trial**.
+
 ## Erster Start
 
 ### 1. Geführte Konsole öffnen

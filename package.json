@@ -1,7 +1,7 @@
 {
   "name": "wrapper-scionos",
   "version": "8.1.1",
-  "description": "Extensible ScioNos CLI wrapper for RouterLab-backed coding assistants",
+  "description": "Connect Claude Code, Claude Desktop, Claude Cowork, Codex CLI, Codex App and OpenCode to compatible models through RouterLab — open-source model router",
   "type": "module",
   "main": "index.js",
   "bin": {
@@ -35,9 +35,22 @@
     "routerlab",
     "claude-code",
     "claude-desktop",
+    "claude-cowork",
     "codex",
+    "codex-cli",
     "opencode",
-    "wrapper"
+    "wrapper",
+    "llm",
+    "model-router",
+    "llm-gateway",
+    "openrouter-alternative",
+    "ai-coding-agent",
+    "anthropic",
+    "openai-compatible",
+    "cli",
+    "nodejs",
+    "developer-tools",
+    "terminal"
   ],
   "author": "ScioNos",
   "license": "MIT",
@@ -56,7 +69,7 @@
     "type": "git",
     "url": "git+https://github.com/ScioNos/wrapper-scionos.git"
   },
-  "homepage": "https://github.com/ScioNos/wrapper-scionos#readme",
+  "homepage": "https://routerlab.ch/en/scionos-wrapper",
   "bugs": {
     "url": "https://github.com/ScioNos/wrapper-scionos/issues"
   }

@@ -1,6 +1,6 @@
 {
   "name": "wrapper-scionos",
-  "version": "8.1.1",
+  "version": "8.1.2",
   "description": "Connect Claude Code, Claude Desktop, Claude Cowork, Codex CLI, Codex App and OpenCode to compatible models through RouterLab — open-source model router",
   "type": "module",
   "main": "index.js",

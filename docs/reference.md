@@ -1,6 +1,4 @@
-# Technical reference — wrapper-scioNos 8.1.1
-
-> This reference describes the unreleased 8.1.1 source. The published installation examples below still install 8.1.0.
+# Technical reference — wrapper-scioNos 8.1.2
 
 
 [Back to the getting-started README](../README.md)
@@ -32,20 +30,20 @@ The service is selected once, before the menu opens, and remains fixed for the s
 
 ## Other installation methods
 
-Install the published 8.1.0 package globally, then open its console:
+Install the 8.1.2 package globally, then open its console:
 
 ```bash
-npm install -g wrapper-scionos@8.1.0
+npm install -g wrapper-scionos@8.1.2
 wrapper-scionos --service routerlab --lang en
 ```
 
-To use the GitHub archive, download [wrapper-scionos-8.1.0.tgz](https://github.com/ScioNos/wrapper-scionos/releases/download/v8.1.0/wrapper-scionos-8.1.0.tgz), open a terminal in its directory, and run:
+To use the GitHub archive, download [wrapper-scionos-8.1.2.tgz](https://github.com/ScioNos/wrapper-scionos/releases/download/v8.1.2/wrapper-scionos-8.1.2.tgz), open a terminal in its directory, and run:
 
 ```bash
-npx --prefix . --yes --package ./wrapper-scionos-8.1.0.tgz wrapper-scionos --service routerlab --lang en
+npx --prefix . --yes --package ./wrapper-scionos-8.1.2.tgz wrapper-scionos --service routerlab --lang en
 ```
 
-To try 8.1.1 from source, run `npm ci` and `npm start` from the repository root. The installed commands `wrapper-scionos` and `scionos` are equivalent.
+To run from source, use `npm ci` and `npm start` from the repository root. The installed commands `wrapper-scionos` and `scionos` are equivalent.
 
 ## Structured terminal console
 
@@ -244,7 +242,7 @@ In memory, the wrapper holds the service token while it runs. Claude Code and Op
 
 ### Windows check on 10 December 2026
 
-Wrapper ScioNos 8.1.1 with the Windows npm launcher fix was tested on Windows x64 with Node.js 24.24.0. The tests ran the installed CLI clients against a simulated local gateway.
+The Windows npm launcher fix was tested on Windows x64 with Node.js 24.24.0. The tests ran the installed CLI clients against a simulated local gateway.
 
 | Client | Result |
 | --- | --- |
@@ -296,7 +294,7 @@ The real-client smoke tests use loopback-only fake services and do not contact R
 
 ```bash
 npm pack
-npx --prefix . --yes --package ./wrapper-scionos-8.1.0.tgz wrapper-scionos
+npx --prefix . --yes --package ./wrapper-scionos-8.1.2.tgz wrapper-scionos
 ```
 
 ## License

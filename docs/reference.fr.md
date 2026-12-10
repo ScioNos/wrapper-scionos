@@ -1,6 +1,4 @@
-# Référence technique — wrapper-scioNos 8.1.1
-
-> Cette référence décrit les sources de la version 8.1.1, non publiée. Les exemples d’installation ci-dessous installent encore la version publiée 8.1.0.
+# Référence technique — wrapper-scioNos 8.1.2
 
 
 [Revenir au README de démarrage](../README.fr.md)
@@ -32,20 +30,20 @@ Le service est sélectionné une seule fois, avant l’ouverture du menu, puis r
 
 ## Autres méthodes d’installation
 
-Installez globalement le paquet publié en version 8.1.0, puis ouvrez sa console :
+Installez globalement le paquet 8.1.2, puis ouvrez sa console :
 
 ```bash
-npm install -g wrapper-scionos@8.1.0
+npm install -g wrapper-scionos@8.1.2
 wrapper-scionos --service routerlab --lang fr
 ```
 
-Pour utiliser l’archive GitHub, téléchargez [wrapper-scionos-8.1.0.tgz](https://github.com/ScioNos/wrapper-scionos/releases/download/v8.1.0/wrapper-scionos-8.1.0.tgz), ouvrez un terminal dans son dossier et lancez :
+Pour utiliser l’archive GitHub, téléchargez [wrapper-scionos-8.1.2.tgz](https://github.com/ScioNos/wrapper-scionos/releases/download/v8.1.2/wrapper-scionos-8.1.2.tgz), ouvrez un terminal dans son dossier et lancez :
 
 ```bash
-npx --prefix . --yes --package ./wrapper-scionos-8.1.0.tgz wrapper-scionos --service routerlab --lang fr
+npx --prefix . --yes --package ./wrapper-scionos-8.1.2.tgz wrapper-scionos --service routerlab --lang fr
 ```
 
-Pour tester la 8.1.1 depuis les sources, lancez `npm ci` puis `npm start` à la racine du dépôt. Après installation, les commandes `wrapper-scionos` et `scionos` sont équivalentes.
+Pour lancer le wrapper depuis les sources, utilisez `npm ci` puis `npm start` à la racine du dépôt. Après installation, les commandes `wrapper-scionos` et `scionos` sont équivalentes.
 
 ## Console structurée
 
@@ -247,7 +245,7 @@ Pendant son exécution, le wrapper détient le token du service en mémoire. Cla
 
 ### Vérification sous Windows du 10 décembre 2026
 
-Wrapper ScioNos 8.1.1 avec le correctif du lanceur npm a été testé sous Windows x64 avec Node.js 24.24.0. Les tests ont utilisé les CLI installées avec une passerelle locale simulée.
+Le correctif du lanceur npm a été testé sous Windows x64 avec Node.js 24.24.0. Les tests ont utilisé les CLI installées avec une passerelle locale simulée.
 
 | Client | Résultat |
 | --- | --- |
@@ -301,7 +299,7 @@ Pour tester un paquet local non publié :
 
 ```bash
 npm pack
-npx --prefix . --yes --package ./wrapper-scionos-8.1.0.tgz wrapper-scionos
+npx --prefix . --yes --package ./wrapper-scionos-8.1.2.tgz wrapper-scionos
 ```
 
 ## Licence

@@ -1,6 +1,4 @@
-# Technische Referenz — wrapper-scioNos 8.1.1
-
-> Diese Referenz beschreibt den unveröffentlichten Quellstand 8.1.1. Die folgenden Installationsbeispiele installieren weiterhin die veröffentlichte Version 8.1.0.
+# Technische Referenz — wrapper-scioNos 8.1.2
 
 
 [Zurück zur Einstiegsanleitung](../README.de.md)
@@ -32,20 +30,20 @@ Der Dienst wird vor dem Öffnen des Menüs einmal ausgewählt und bleibt währen
 
 ## Weitere Installationswege
 
-Installieren Sie das veröffentlichte Paket in Version 8.1.0 global und öffnen Sie die Konsole:
+Installieren Sie das Paket in Version 8.1.2 global und öffnen Sie die Konsole:
 
 ```bash
-npm install -g wrapper-scionos@8.1.0
+npm install -g wrapper-scionos@8.1.2
 wrapper-scionos --service routerlab --lang de
 ```
 
-Für das GitHub-Archiv laden Sie [wrapper-scionos-8.1.0.tgz](https://github.com/ScioNos/wrapper-scionos/releases/download/v8.1.0/wrapper-scionos-8.1.0.tgz) herunter, öffnen ein Terminal in dessen Verzeichnis und führen aus:
+Für das GitHub-Archiv laden Sie [wrapper-scionos-8.1.2.tgz](https://github.com/ScioNos/wrapper-scionos/releases/download/v8.1.2/wrapper-scionos-8.1.2.tgz) herunter, öffnen ein Terminal in dessen Verzeichnis und führen aus:
 
 ```bash
-npx --prefix . --yes --package ./wrapper-scionos-8.1.0.tgz wrapper-scionos --service routerlab --lang de
+npx --prefix . --yes --package ./wrapper-scionos-8.1.2.tgz wrapper-scionos --service routerlab --lang de
 ```
 
-Um Version 8.1.1 aus den Quellen zu testen, führen Sie `npm ci` und `npm start` im Stammverzeichnis des Repositorys aus. Die installierten Befehle `wrapper-scionos` und `scionos` sind gleichwertig.
+Um den Wrapper aus den Quellen zu starten, führen Sie `npm ci` und `npm start` im Stammverzeichnis des Repositorys aus. Die installierten Befehle `wrapper-scionos` und `scionos` sind gleichwertig.
 
 ## Strukturierte Terminalkonsole
 
@@ -231,7 +229,7 @@ Während der Ausführung hält der Wrapper den Dienst-Token im Speicher. Claude 
 
 ### Windows-Prüfung vom 10. Dezember 2026
 
-Wrapper ScioNos 8.1.1 mit der Korrektur für den npm-Launcher wurde unter Windows x64 mit Node.js 24.24.0 getestet. Die Tests führten die installierten CLI-Clients gegen ein simuliertes lokales Gateway aus.
+Die Korrektur für den npm-Launcher wurde unter Windows x64 mit Node.js 24.24.0 getestet. Die Tests führten die installierten CLI-Clients gegen ein simuliertes lokales Gateway aus.
 
 | Client | Ergebnis |
 | --- | --- |
@@ -284,7 +282,7 @@ Ein lokales, noch nicht veröffentlichtes Paket testen:
 
 ```bash
 npm pack
-npx --prefix . --yes --package ./wrapper-scionos-8.1.0.tgz wrapper-scionos
+npx --prefix . --yes --package ./wrapper-scionos-8.1.2.tgz wrapper-scionos
 ```
 
 ## Lizenz

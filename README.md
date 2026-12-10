@@ -53,12 +53,12 @@ The wrapper runs on Windows, macOS and Linux. Codex App requires Windows or macO
 Open a terminal on your computer and run:
 
 ```bash
-npx wrapper-scionos@8.1.0 --service routerlab --lang en
+npx wrapper-scionos@8.1.2 --service routerlab --lang en
 ```
 
-Accept npm's package installation prompt if it appears. This runs the published **8.1.0** package without a global installation.
+Accept npm's package installation prompt if it appears. This runs **8.1.2** without a global installation.
 
-The **Special** strategy for Claude Code on standard RouterLab combines GPT 6.2 Astra, GPT 6.2 Sol, GPT 6.1 Terra, and DeepSeek V4.1 Flash. In the unreleased 8.1.1 source, run `npm start -- claude --strategy special --lang en`. [8.1.1 source reference](./docs/reference.md#model-routing).
+The **Special** strategy for Claude Code on standard RouterLab combines GPT 6.2 Astra, GPT 6.2 Sol, GPT 6.1 Terra, and DeepSeek V4.1 Flash. Run `npx wrapper-scionos@8.1.2 claude --service routerlab --strategy special --lang en`. [Model routing reference](./docs/reference.md#model-routing).
 
 ### 2. Connect your RouterLab account
 
@@ -106,7 +106,7 @@ RouterLab access and consumption are separate from your subscriptions with the o
 <details>
 <summary>I already have access to the <code>llm</code> service. What should I run?</summary>
 
-Use `npx wrapper-scionos@8.1.0 --service llm --lang en` and that service's API key. `routerlab` and `llm` have separate keys and catalogues; select your service when starting the wrapper. [Service reference](./docs/reference.md#services-and-authentication).
+Use `npx wrapper-scionos@8.1.2 --service llm --lang en` and that service's API key. `routerlab` and `llm` have separate keys and catalogues; select your service when starting the wrapper. [Service reference](./docs/reference.md#services-and-authentication).
 
 </details>
 
@@ -128,7 +128,7 @@ Use the console's **Desktop applications** screen. Stopping the Claude Desktop p
 
 - [Technical reference](./docs/reference.md): exact requirements, alternative installations, console controls, commands, authentication, routing and security.
 - [RouterLab setup guide](https://routerlab.ch/en/scionos-wrapper): explanations and tool guides.
-- [Version 8.1.0 release](https://github.com/ScioNos/wrapper-scionos/releases/tag/v8.1.0) · [Changelog](./CHANGELOG.md) · [8.0.0 release validation](./docs/release-8.0.0-validation.md).
+- [Version 8.1.2 release](https://github.com/ScioNos/wrapper-scionos/releases/tag/v8.1.2) · [Changelog](./CHANGELOG.md) · [8.0.0 release validation](./docs/release-8.0.0-validation.md).
 - [Architecture](./docs/architecture-notes.md) · [Report an issue](https://github.com/ScioNos/wrapper-scionos/issues).
 
 MIT © ScioNos

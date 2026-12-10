@@ -2,7 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
-## 8.1.1 - Unreleased
+## 8.1.2 - 2026-12-10
+
+### Fixed
+
+- Support npm 12 launchers for installed CLI clients on Windows.
+
+### Changed
+
+- Update the npm description, search keywords and homepage to reflect the six supported tools.
+- Add RouterLab trial instructions in English, French and German, plus GitHub contribution and reporting templates.
+
+## 8.1.1 - 2026-12-09
 
 ### Fixed
 

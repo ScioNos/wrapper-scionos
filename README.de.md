@@ -53,12 +53,12 @@ Der Wrapper läuft unter Windows, macOS und Linux. Codex App benötigt Windows o
 Öffnen Sie ein Terminal auf Ihrem Computer und führen Sie aus:
 
 ```bash
-npx wrapper-scionos@8.1.0 --service routerlab --lang de
+npx wrapper-scionos@8.1.2 --service routerlab --lang de
 ```
 
-Bestätigen Sie die Paketinstallation, wenn npm danach fragt. Dieser Befehl startet das veröffentlichte Paket **8.1.0** ohne globale Installation.
+Bestätigen Sie die Paketinstallation, wenn npm danach fragt. Dieser Befehl startet Version **8.1.2** ohne globale Installation.
 
-Die Strategie **Special** für Claude Code auf RouterLab Standard kombiniert GPT 6.2 Astra, GPT 6.2 Sol, GPT 6.1 Terra und DeepSeek V4.1 Flash. Starten Sie sie aus dem unveröffentlichten Quellstand 8.1.1 mit `npm start -- claude --strategy special --lang de`. [Referenz zum Quellstand 8.1.1](./docs/reference.de.md#modellrouting).
+Die Strategie **Special** für Claude Code auf RouterLab Standard kombiniert GPT 6.2 Astra, GPT 6.2 Sol, GPT 6.1 Terra und DeepSeek V4.1 Flash. Starten Sie sie mit `npx wrapper-scionos@8.1.2 claude --service routerlab --strategy special --lang de`. [Referenz zum Modellrouting](./docs/reference.de.md#modellrouting).
 
 ### 2. RouterLab-Konto verbinden
 
@@ -106,7 +106,7 @@ RouterLab-Zugang und -Verbrauch sind von Ihren Abonnements bei den ursprünglich
 <details>
 <summary>Ich habe bereits Zugang zum Dienst <code>llm</code>. Welchen Befehl soll ich verwenden?</summary>
 
-Starten Sie `npx wrapper-scionos@8.1.0 --service llm --lang de` mit dem API-Schlüssel dieses Dienstes. `routerlab` und `llm` haben getrennte Schlüssel und Kataloge; wählen Sie den Dienst beim Start des Wrappers. [Dienstreferenz](./docs/reference.de.md#dienste-und-authentifizierung).
+Starten Sie `npx wrapper-scionos@8.1.2 --service llm --lang de` mit dem API-Schlüssel dieses Dienstes. `routerlab` und `llm` haben getrennte Schlüssel und Kataloge; wählen Sie den Dienst beim Start des Wrappers. [Dienstreferenz](./docs/reference.de.md#dienste-und-authentifizierung).
 
 </details>
 
@@ -128,7 +128,7 @@ Verwenden Sie **Desktop-Anwendungen** in der Konsole. Das Stoppen des Claude-Des
 
 - [Technische Referenz](./docs/reference.de.md): genaue Voraussetzungen, weitere Installationswege, Bedienung, Befehle, Authentifizierung, Routing und Sicherheit.
 - [RouterLab-Einrichtungsanleitung](https://routerlab.ch/de/scionos-wrapper): Erklärungen und Anleitungen je Werkzeug.
-- [Version 8.1.0](https://github.com/ScioNos/wrapper-scionos/releases/tag/v8.1.0) · [Changelog](./CHANGELOG.md) · [Validierungsbericht 8.0.0](./docs/release-8.0.0-validation.md).
+- [Version 8.1.2](https://github.com/ScioNos/wrapper-scionos/releases/tag/v8.1.2) · [Changelog](./CHANGELOG.md) · [Validierungsbericht 8.0.0](./docs/release-8.0.0-validation.md).
 - [Architektur](./docs/architecture-notes.md) · [Problem melden](https://github.com/ScioNos/wrapper-scionos/issues).
 
 MIT © ScioNos

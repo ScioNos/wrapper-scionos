@@ -44,6 +44,8 @@ Before your first launch, you need:
 
 The wrapper runs on Windows, macOS and Linux. Codex App requires Windows or macOS; Claude Desktop on Linux has additional requirements. See the [exact supported versions and platform requirements](./docs/reference.md#requirements).
 
+> **No RouterLab key yet?** Start the free trial first: 7 days, 1,000,000 tokens per day, no credit card — https://routerlab.ch/en/trial. Verify your email to activate the trial, create an API key, then come back to step 1. With a trial account, choose **Trial** in step 3.
+
 ## First launch
 
 ### 1. Open the guided console

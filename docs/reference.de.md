@@ -24,10 +24,10 @@ Der Dienst wird vor dem Öffnen des Menüs einmal ausgewählt und bleibt währen
 
 - Node.js `24.x`.
 - Ein Token für den ausgewählten RouterLab-Dienst.
-- Claude Code `>=2.1.220`; RouterLab Claude Native benötigt `>=2.1.293` und AWS Claude `>=2.1.284`. Die CI verwendet `2.1.296`; die Windows-Prüfung vom 28. Oktober verwendete `2.1.309`.
+- Claude Code `>=2.1.220`. RouterLab Claude Native benötigt `>=2.1.293` und AWS Claude `>=2.1.284`.
 - Codex CLI `>=0.144.1`.
 - Codex App unter Windows oder macOS mit eingebetteter Engine `>=0.164.0`; Linux wird nicht unterstützt. Am 28. Oktober lokal mit App `26.1023.6123.0` und Engine `0.165.0-alpha.1.2` geprüft.
-- OpenCode `>=1.18.30`; Windows-Prüfungen validieren `opencode-ai@1.18.30` und `@opencode/cli@2.0.27`.
+- OpenCode `>=1.18.30`.
 - Windows, macOS oder `claude-desktop-debian` unter Linux für Claude-Desktop-Profile.
 
 ## Weitere Installationswege
@@ -228,6 +228,20 @@ Gespeicherte Dienst-Tokens verwenden Windows DPAPI, macOS Keychain oder Linux Se
 Während der Ausführung hält der Wrapper den Dienst-Token im Speicher. Claude Code und OpenCode erhalten nur einen lokalen Proxy-Schlüssel über ihre Kindprozess-Umgebung; Desktop speichert diesen lokalen Schlüssel im Profil. Codex erhält den Dienst-Token über `OPENAI_API_KEY` im Kindprozess. Umgebungen sind für den Prozess und ausreichend privilegierte Prozesse sichtbar; sicherer Speicher schützt Tokens im Ruhezustand. Maskierte Eingabe oder `--token-stdin` ist einem Token als Argument vorzuziehen.
 
 ## Geprüfte Kompatibilität
+
+### Windows-Prüfung vom 10. Dezember 2026
+
+Wrapper ScioNos 8.1.1 mit der Korrektur für den npm-Launcher wurde unter Windows x64 mit Node.js 24.24.0 getestet. Die Tests führten die installierten CLI-Clients gegen ein simuliertes lokales Gateway aus.
+
+| Client | Ergebnis |
+| --- | --- |
+| Claude Code 2.1.341 | Alle 17 Szenarien für das Modellrouting bestanden. [Veröffentlichung](https://github.com/anthropics/claude-code/releases/tag/v2.1.341) |
+| Codex CLI 0.175.0 | Über den npm-Launcher funktionierten der native Aufruf `model/list` und das Responses-Streaming mit dem temporären Modellkatalog des Wrappers. [Veröffentlichung](https://github.com/openai/codex/releases/tag/rust-v0.175.0) |
+| OpenCode 2.5.1 | Modellauswahl, Authentifizierung, Streaming und ein nativer `read`-Werkzeugzyklus wurden im Modus `--standalone` geprüft, auch in Projekten mit einer OpenCode-V2-Konfiguration. [Veröffentlichung](https://github.com/anomalyco/opencode/releases/tag/v2.5.1) |
+
+Die CI verwendet Claude Code `2.1.296`, Codex CLI `0.144.1`, `opencode-ai@1.18.30` und `@opencode/cli@2.0.27`.
+
+### Historische Ergebnisse
 
 Die folgenden historischen Ergebnisse betreffen 7.3.0. Der [Validierungsbericht 8.0.0](./release-8.0.0-validation.md) dokumentiert die Prüfungen und die Abnahme dieser Version.
 

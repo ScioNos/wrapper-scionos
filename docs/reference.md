@@ -24,10 +24,10 @@ The service is selected once, before the menu opens, and remains fixed for the s
 
 - Node.js `24.x`.
 - A token for the selected RouterLab service.
-- Claude Code `>=2.1.220`; RouterLab Claude Native requires `>=2.1.293` and AWS Claude requires `>=2.1.284`. CI checks use `2.1.296`; the 28 October Windows check used `2.1.309`.
+- Claude Code `>=2.1.220`. RouterLab Claude Native requires `>=2.1.293` and AWS Claude requires `>=2.1.284`.
 - Codex CLI `>=0.144.1` for Codex launches.
 - Codex App on Windows or macOS with embedded engine `>=0.164.0`; Linux is unsupported. Locally checked on 28 October with App `26.1023.6123.0` and engine `0.165.0-alpha.1.2`.
-- OpenCode `>=1.18.30`; Windows checks validate `opencode-ai@1.18.30` and `@opencode/cli@2.0.27`.
+- OpenCode `>=1.18.30`.
 - Windows, macOS, or `claude-desktop-debian` on Linux for Claude Desktop profiles.
 
 ## Other installation methods
@@ -241,6 +241,20 @@ At rest, saved service tokens use Windows DPAPI, macOS Keychain or Linux Secret 
 In memory, the wrapper holds the service token while it runs. Claude Code and OpenCode receive only a local proxy credential through their child environment; Desktop stores that local credential in its profile. Codex receives the service token in its child `OPENAI_API_KEY` environment. Environments are available to the child and can be inspected by sufficiently privileged processes; secure storage protects tokens at rest. Prefer a masked login or `--token-stdin` over inline `--token`.
 
 ## Verified compatibility
+
+### Windows check on 10 December 2026
+
+Wrapper ScioNos 8.1.1 with the Windows npm launcher fix was tested on Windows x64 with Node.js 24.24.0. The tests ran the installed CLI clients against a simulated local gateway.
+
+| Client | Result |
+| --- | --- |
+| Claude Code 2.1.341 | All 17 model-routing scenarios passed. [Release](https://github.com/anthropics/claude-code/releases/tag/v2.1.341) |
+| Codex CLI 0.175.0 | The npm launcher passed native `model/list` and Responses streaming with the wrapper's temporary catalogue. [Release](https://github.com/openai/codex/releases/tag/rust-v0.175.0) |
+| OpenCode 2.5.1 | Model selection, authentication, streaming and a native `read` tool cycle passed in `--standalone` mode, including checks in projects with an OpenCode V2 configuration. [Release](https://github.com/anomalyco/opencode/releases/tag/v2.5.1) |
+
+The version pins in CI are Claude Code `2.1.296`, Codex CLI `0.144.1`, `opencode-ai@1.18.30` and `@opencode/cli@2.0.27`.
+
+### Historical results
 
 The historical results below describe 7.3.0. The [8.0.0 release validation record](./release-8.0.0-validation.md) covers the checks and maintainer-reported acceptance for that release.
 

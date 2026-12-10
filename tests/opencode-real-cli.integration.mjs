@@ -69,7 +69,7 @@ test('installed OpenCode uses the wrapper local OpenAI-compatible provider', { t
     };
 
     const result = await runTestProcess(openCode.cliPath, buildOpenCodeRuntimeArgs([
-      '--print-logs', '--log-level', openCode.version?.includes('2.0.') ? 'debug' : 'DEBUG',
+      '--print-logs',
       'run',
       '--format',
       'json',

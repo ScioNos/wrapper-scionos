@@ -94,6 +94,7 @@ test('npm shim resolution accepts generated formats and refuses ambiguous target
   const scriptPath = 'C:\\tools\\node_modules\\@openai\\codex\\bin\\codex.js';
   assert.equal(resolve(target), scriptPath);
   assert.equal(resolve('endLocal & goto #_undefined_# 2>NUL || title %COMSPEC% & ' + target), scriptPath);
+  assert.equal(resolve('endLocal & goto #_undefined_# 2>NUL || title %COMSPEC% & set PATHEXT=%PATHEXT:;.JS;=;% & ' + target), scriptPath);
   assert.equal(resolve(target, false), null);
   assert.equal(resolve(target.replace('node_modules\\', '..\\node_modules\\')), null);
   assert.equal(resolve(target + ' & exit 99'), null);

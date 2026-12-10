@@ -141,10 +141,13 @@ export function resolveNpmShimNodeScript(command, {
   } catch {
     return null;
   }
-  // npm's newer cmd-shim format prefixes the Node invocation with an
-  // endLocal/goto/title sequence. Recognize that exact generated form as well
-  // as the legacy form so quoted arguments can still bypass cmd.exe safely.
-  const match = String(contents).match(/^[ \t]*(?:endLocal[ \t]+&[ \t]+goto[ \t]+#_undefined_#[ \t]+2>NUL[ \t]+\|\|[ \t]+title[ \t]+%COMSPEC%[ \t]+&[ \t]+)?"%_prog%"[ \t]+"([^"\r\n]+\.js)"[ \t]+%\*[ \t]*$/im);
+  // npm 12 also filters .JS from PATHEXT before running the Node entry point.
+  // Strip only the known generated prefix so quoted arguments bypass cmd.exe.
+  const invocation = String(contents).replace(
+    /^[ \t]*endLocal[ \t]+&[ \t]+goto[ \t]+#_undefined_#[ \t]+2>NUL[ \t]+\|\|[ \t]+title[ \t]+%COMSPEC%[ \t]+&[ \t]+(?:set[ \t]+PATHEXT=%PATHEXT:;\.JS;=;%[ \t]+&[ \t]+)?/gim,
+    '',
+  );
+  const match = invocation.match(/^[ \t]*"%_prog%"[ \t]+"([^"\r\n]+\.js)"[ \t]+%\*[ \t]*$/im);
   if (!match) return null;
 
   const target = match[1].replace(/\//g, '\\');

@@ -383,9 +383,11 @@ export async function handleInteractiveMenu(options, overrides = {}) {
           if (result?.kind === 'terminate') return;
         } else if (routeId === 'account') {
           await runtime.handleAuth(action, { ...options, service: service.value, signal: app.signal() });
+          process.exitCode = 0;
         } else if (routeId === 'tools') {
           if (action === 'strategies') await runtime.handleStrategies(options);
           if (action === 'doctor') await runtime.handleDoctor(options);
+          process.exitCode = 0;
         }
       } catch (error) {
         if (app.terminating()) return;

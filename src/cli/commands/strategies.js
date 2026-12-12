@@ -29,5 +29,7 @@ export async function handleStrategies(options, {
   }) : null;
   const models = validation?.valid ? validation.models : [];
   const choices = getStrategyChoices(models, service.value);
-  print({ service: service.value, tokenSource: resolved?.source ?? 'none', validation, strategies: choices }, options);
+  const failed = validation !== null && validation.valid === false;
+  print({ service: service.value, tokenSource: resolved?.source ?? 'none', validation, strategies: choices }, { ...options, ok: !failed });
+  if (failed) process.exitCode = 1;
 }

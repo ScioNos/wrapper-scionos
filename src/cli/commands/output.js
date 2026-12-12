@@ -1,7 +1,7 @@
 export function print(value, options = {}) {
   if (options.json) {
     console.log(JSON.stringify({
-      ok: true,
+      ok: options.ok !== false,
       command: options.command ?? 'unknown',
       data: value ?? {},
     }));

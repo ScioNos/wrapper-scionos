@@ -80,6 +80,7 @@ test('auth logout and test actions cover deletion and resolved-token fallback', 
       json: true,
       command: 'auth:logout',
     }, {
+      getStoredTokenStatusFn: () => ({ stored: true }),
       deleteStoredTokenFn: (serviceValue) => {
         assert.equal(serviceValue, 'routerlab');
         return true;
@@ -140,4 +141,52 @@ test('auth token resolver validates explicit tokens and delegates when absent', 
   );
   assert.equal(delegated, true);
   assert.equal(resolved.source, 'prompt');
+});
+
+test('auth test and failed logout report ok:false and exit code 1', async () => {
+  const capture = captureJsonOutput();
+  const previousExitCode = process.exitCode;
+  try {
+    process.exitCode = undefined;
+    await handleAuth('test', {
+      service: 'routerlab',
+      token: 'invalid-token-with-enough-length',
+      noPrompt: true,
+      json: true,
+      command: 'auth:test',
+    }, {
+      fetchModelsFn: async () => ({ valid: false, reason: 'auth_failed', status: 401 }),
+    });
+    assert.equal(capture.output[0].ok, false);
+    assert.equal(capture.output[0].data.valid, false);
+    assert.equal(process.exitCode, 1);
+
+    process.exitCode = undefined;
+    await handleAuth('logout', {
+      service: 'routerlab',
+      json: true,
+      command: 'auth:logout',
+    }, {
+      getStoredTokenStatusFn: () => ({ stored: true }),
+      deleteStoredTokenFn: () => false,
+    });
+    assert.equal(capture.output[1].ok, false);
+    assert.equal(capture.output[1].data.deleted, false);
+    assert.equal(process.exitCode, 1);
+
+    process.exitCode = undefined;
+    await handleAuth('logout', {
+      service: 'routerlab',
+      json: true,
+      command: 'auth:logout',
+    }, {
+      getStoredTokenStatusFn: () => ({ stored: false }),
+      deleteStoredTokenFn: () => false,
+    });
+    assert.equal(capture.output[2].ok, true);
+    assert.equal(process.exitCode, undefined);
+  } finally {
+    process.exitCode = previousExitCode;
+    capture.restore();
+  }
 });

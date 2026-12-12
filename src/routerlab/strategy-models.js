@@ -57,9 +57,15 @@ const DESKTOP_ROUTE_PREFIX_BY_ROLE = {
 
 export const MODEL_ROUTE_METADATA = {
   [ROUTERLAB_GPT_ASTRA_MODEL]: {
-    desktopRouteId: 'claude-6.2-astra',
+    desktopRouteId: 'claude-6.3-astra',
     label: ROUTERLAB_GPT_ASTRA_MODEL,
     codexModel: ROUTERLAB_GPT_ASTRA_MODEL,
+    codexDisplayName: 'GPT 6.3 Astra',
+  },
+  'gpt-6.2-astra': {
+    desktopRouteId: 'claude-6.2-astra',
+    label: 'gpt-6.2-astra',
+    codexModel: 'gpt-6.2-astra',
     codexDisplayName: 'GPT 6.2 Astra',
   },
   [ROUTERLAB_GPT_SOL_MODEL]: {
@@ -425,6 +431,7 @@ export const DESKTOP_MODEL_ORDER = [
   'aws-claude-haiku-4-5',
   'aws-claude-opus-4-8',
   'aws-claude-sonnet-4-6',
+  'claude-6.3-astra',
   'claude-6.2-astra',
   'claude-6-astra',
   'claude-6.2-sol',

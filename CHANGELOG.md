@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+### Changed
+
+- Update RouterLab's OpenAI GPT family and Special strategy to `gpt-6.3-astra` (GPT 6.3 Astra) for Fable; GPT 6.2 Sol, GPT 6.1 Terra and GPT 6 Luna are unchanged. The `llm` service is unchanged.
+
 ## 8.1.2 - 2026-12-10
 
 ### Fixed

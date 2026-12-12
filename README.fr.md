@@ -58,7 +58,7 @@ npx wrapper-scionos@8.1.2 --service routerlab --lang fr
 
 Acceptez l’installation du paquet si npm vous la propose. Cette commande lance la version **8.1.2** sans installation globale.
 
-La stratégie **Special** de Claude Code sur RouterLab standard combine GPT 6.2 Astra, GPT 6.2 Sol, GPT 6.1 Terra et DeepSeek V4.1 Flash. Lancez `npx wrapper-scionos@8.1.2 claude --service routerlab --strategy special --lang fr`. [Référence du routage des modèles](./docs/reference.fr.md#routage-des-modèles).
+La stratégie **Special** de Claude Code sur RouterLab standard combine GPT 6.3 Astra, GPT 6.2 Sol, GPT 6.1 Terra et DeepSeek V4.1 Flash. Lancez `npx wrapper-scionos@8.1.2 claude --service routerlab --strategy special --lang fr`. [Référence du routage des modèles](./docs/reference.fr.md#routage-des-modèles).
 
 ### 2. Connectez votre compte RouterLab
 

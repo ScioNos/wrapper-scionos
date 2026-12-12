@@ -188,7 +188,7 @@ test('App integration revalidates actual models, keeps runtime alive for an open
   const t = temporary();
   try {
     fs.writeFileSync(t.paths.configPath, ORIGINAL);
-    let models = ['gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6-luna'];
+    let models = ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6-luna'];
     let opened = 0; let saved = 0; let running = false;
     const app = createCodexAppIntegration({ service: 'routerlab' }, { paths: t.paths,
       detect: () => ({ installed: true, supported: true, versionSupported: true, enginePath: 'test', engineVersion: '0.164.0', running }),
@@ -201,7 +201,7 @@ test('App integration revalidates actual models, keeps runtime alive for an open
     const selection = { family: 'claude-gpt', model: 'gpt-6.2-sol' };
     assert.equal((await app.preview(selection)).dryRun, true);
     assert.equal(fs.existsSync(t.paths.directory), false);
-    models = ['gpt-6.2-astra', 'gpt-6-luna'];
+    models = ['gpt-6.3-astra', 'gpt-6-luna'];
     await assert.rejects(capability.execute(selection), { code: 'model_unavailable' });
     assert.equal(opened, 0);
     models.push('gpt-6.2-sol', 'kimi-k3.1-pro');

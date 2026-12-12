@@ -67,7 +67,7 @@ export const AWS_CLAUDE_MODELS = [
   'aws-claude-opus-5-5',
 ];
 
-export const ROUTERLAB_GPT_ASTRA_MODEL = 'gpt-6.2-astra';
+export const ROUTERLAB_GPT_ASTRA_MODEL = 'gpt-6.3-astra';
 export const ROUTERLAB_GPT_SOL_MODEL = 'gpt-6.2-sol';
 const ROUTERLAB_GPT_TERRA_MODEL = 'gpt-6.1-terra';
 export const OPENAI_GPT_MODELS = [
@@ -161,8 +161,8 @@ export const STRATEGIES = [
   {
     value: 'claude-gpt',
     name: 'OpenAI GPT',
-    description: 'Fable => GPT 6.2 Astra, Opus => GPT 6.2 Sol, Sonnet => GPT 6.1 Terra, Haiku and subagents => GPT 6 Luna.',
-    selectionDescription: 'Fable => GPT 6.2 Astra, Opus => GPT 6.2 Sol, Sonnet => GPT 6.1 Terra, Haiku and subagents => GPT 6 Luna.',
+    description: 'Fable => GPT 6.3 Astra, Opus => GPT 6.2 Sol, Sonnet => GPT 6.1 Terra, Haiku and subagents => GPT 6 Luna.',
+    selectionDescription: 'Fable => GPT 6.3 Astra, Opus => GPT 6.2 Sol, Sonnet => GPT 6.1 Terra, Haiku and subagents => GPT 6 Luna.',
     aliases: ['claude-gpt-5.4'],
     requiredModels: OPENAI_GPT_MODELS,
     environment: {
@@ -238,7 +238,7 @@ export const STRATEGIES = [
   {
     value: 'special',
     name: 'Special',
-    description: 'Fable => GPT 6.2 Astra, Opus => GPT 6.2 Sol, Sonnet => GPT 6.1 Terra, Haiku and subagents => DeepSeek V4.1 Flash.',
+    description: 'Fable => GPT 6.3 Astra, Opus => GPT 6.2 Sol, Sonnet => GPT 6.1 Terra, Haiku and subagents => DeepSeek V4.1 Flash.',
     claudeCodeOnly: true,
     requiredModels: [
       ROUTERLAB_GPT_ASTRA_MODEL,

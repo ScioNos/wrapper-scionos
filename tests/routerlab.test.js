@@ -158,22 +158,22 @@ test('Claude Code strategy mapping is service-aware', () => {
     CLAUDE_CODE_SUBAGENT_MODEL: 'claude-haiku-5-5',
   });
   assert.deepEqual(getStrategyEnvironment('claude-gpt', 'routerlab'), {
-    ANTHROPIC_DEFAULT_FABLE_MODEL: 'gpt-6.2-astra',
+    ANTHROPIC_DEFAULT_FABLE_MODEL: 'gpt-6.3-astra',
     ANTHROPIC_DEFAULT_OPUS_MODEL: 'gpt-6.2-sol',
     ANTHROPIC_DEFAULT_SONNET_MODEL: 'gpt-6.1-terra',
     ANTHROPIC_DEFAULT_HAIKU_MODEL: 'gpt-6-luna',
   });
   assert.deepEqual(getClaudeCodeStrategyEnvironment('claude-gpt', 'routerlab'), {
-    ANTHROPIC_DEFAULT_FABLE_MODEL: 'gpt-6.2-astra',
+    ANTHROPIC_DEFAULT_FABLE_MODEL: 'gpt-6.3-astra',
     ANTHROPIC_DEFAULT_OPUS_MODEL: 'gpt-6.2-sol',
     ANTHROPIC_DEFAULT_SONNET_MODEL: 'gpt-6.1-terra',
     ANTHROPIC_DEFAULT_HAIKU_MODEL: 'gpt-6-luna',
     CLAUDE_CODE_SUBAGENT_MODEL: 'gpt-6-luna',
   });
-  assert.equal(assessStrategyLaunch('claude-gpt', ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna'], 'routerlab').ready, true);
+  assert.equal(assessStrategyLaunch('claude-gpt', ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna'], 'routerlab').ready, true);
   assert.deepEqual(assessStrategyLaunch('claude-gpt', [
     'claude-haiku-5-5', 'gpt-6-astra', 'gpt-6.1-sol', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna',
-  ], 'routerlab').missingModels, ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna']);
+  ], 'routerlab').missingModels, ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna']);
   assert.deepEqual(getStrategyEnvironment('open-source', 'routerlab'), {
     ANTHROPIC_DEFAULT_FABLE_MODEL: 'deepseek-v4.1-flash-1017',
     ANTHROPIC_DEFAULT_OPUS_MODEL: 'kimi-k3.1-pro',
@@ -404,7 +404,7 @@ test('service strategy lists stay scoped', () => {
 });
 
 test('the Special Claude Code strategy requires the four models and suggests DeepSeek as subagent', async () => {
-  const models = ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'deepseek-v4.1-flash-1017'];
+  const models = ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'deepseek-v4.1-flash-1017'];
   assert.equal(assessStrategyLaunch('special', models, 'routerlab').ready, true);
   assert.deepEqual(assessStrategyLaunch('special', models.slice(0, -1), 'routerlab').missingModels, ['deepseek-v4.1-flash-1017']);
   assert.equal(assessStrategyLaunch('special', models, 'llm').ready, false);
@@ -432,7 +432,7 @@ test('Claude Code strategy choices match guided launcher labels and readiness', 
   assert.equal(choices.find((choice) => choice.value === 'default').description, 'Fable => Claude Fable 5.1, Opus => Claude Opus 5.5, Sonnet => Claude Sonnet 5.5, Haiku and subagents => Claude Haiku 5.5.');
   assert.equal(choices.some((choice) => choice.value === 'claude-fable-5'), false);
   assert.equal(choices.find((choice) => choice.value === 'claude-gpt').name, 'OpenAI GPT');
-  assert.equal(choices.find((choice) => choice.value === 'claude-gpt').description, 'Fable => GPT 6.2 Astra, Opus => GPT 6.2 Sol, Sonnet => GPT 6.1 Terra, Haiku and subagents => GPT 6 Luna.');
+  assert.equal(choices.find((choice) => choice.value === 'claude-gpt').description, 'Fable => GPT 6.3 Astra, Opus => GPT 6.2 Sol, Sonnet => GPT 6.1 Terra, Haiku and subagents => GPT 6 Luna.');
   assert.equal(choices.find((choice) => choice.value === 'open-source').description, 'Fable => DeepSeek V4.1 Flash, Haiku and subagents => GLM 5.3 Flash, Sonnet => GLM 5.3, Opus => Kimi K3.1 Pro.');
   for (const removedStrategy of ['deepseek', 'kimi-k3', 'minimax-m3', 'qwen3.8-max', 'glm-5.3-flash', 'grok-4.6', 'gemini-3.7-flash']) {
     assert.equal(choices.some((choice) => choice.value === removedStrategy), false);

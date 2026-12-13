@@ -3,7 +3,7 @@ import { CliUsageError, COMMON_OPTION_DEFINITIONS, emitOptionDeprecations, isRec
 import { warnDeprecationOnce } from './deprecations.js';
 import { getLocalizedMenuRoutes, applyMenuControl, askMenu, askSelect, askYesNo, formatBreadcrumb, formatServiceHealthAlert, resolveNavigation } from './menu.js';
 import { LANGUAGE_LABELS, LANGUAGE_MENU_TITLE, SUPPORTED_LANGUAGES, translate, translateHelp } from './i18n.js';
-import { requireServiceConfig, resolveServiceEnvToken } from '../routerlab/services.js';
+import { isServicePaused, requireServiceConfig, resolveServiceEnvToken } from '../routerlab/services.js';
 import { getStoredTokenStatus } from '../security/token-store.js';
 import { findStrategy, getClaudeCodeSubagentModels, isSupportedClaudeCodeSubagentModel } from '../routerlab/strategies.js';
 import { print } from './commands/output.js';
@@ -105,7 +105,12 @@ export async function main(argv) {
     print(pkg.version, { ...options, command: 'version' });
     return;
   }
-  const serviceAlert = formatServiceHealthAlert(options.service, options.language);
+  const authAction = command?.name === 'auth' ? options.positionals[0] ?? command.defaultAction : null;
+  const pausedExempt = command?.name === 'auth' && ['logout', 'status'].includes(authAction);
+  if (!pausedExempt && isServicePaused(options.service)) {
+    throw new CliUsageError(translate(options.language, 'servicePaused', { service: options.service }));
+  }
+  const serviceAlert = isServicePaused(options.service) ? null : formatServiceHealthAlert(options.service, options.language);
   if (serviceAlert) {
     console.error(serviceAlert);
   }

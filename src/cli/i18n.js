@@ -78,6 +78,7 @@ const TRANSLATIONS = Object.freeze({
     optionNotValid: ({ option, invocation }) => `${option} is not valid for ${invocation}.`,
     firstLaunch: 'No RouterLab token yet? Start the free trial (7 days, 1,000,000 tokens/day, no credit card): https://routerlab.ch/en/trial — then add your key under Account & access.',
     commandHelpHint: ({ command }) => `Run "wrapper-scionos ${command} --help" for this command only.`,
+    servicePaused: ({ service }) => `The ${service} service is temporarily paused. Use --service routerlab instead.`,
     routes: {
       home: 'ScioNos Wrapper',
       desktop: 'Claude Desktop / Cowork',
@@ -189,6 +190,7 @@ const TRANSLATIONS = Object.freeze({
     optionNotValid: ({ option, invocation }) => `${option} n’est pas valable pour ${invocation}.`,
     firstLaunch: 'Pas encore de token RouterLab ? Commencez l’essai gratuit (7 jours, 1 000 000 tokens/jour, sans carte) : https://routerlab.ch/fr/trial — puis ajoutez votre clé dans Compte & accès.',
     commandHelpHint: ({ command }) => `Lancez « wrapper-scionos ${command} --help » pour cette seule commande.`,
+    servicePaused: ({ service }) => `Le service ${service} est temporairement en pause. Utilisez --service routerlab à la place.`,
     routes: {
       home: 'ScioNos Wrapper',
       desktop: 'Claude Desktop / Cowork',
@@ -300,6 +302,7 @@ const TRANSLATIONS = Object.freeze({
     optionNotValid: ({ option, invocation }) => `${option} ist für ${invocation} nicht gültig.`,
     firstLaunch: 'Noch kein RouterLab-Token? Starten Sie die kostenlose Testphase (7 Tage, 1.000.000 Token/Tag, ohne Kreditkarte): https://routerlab.ch/de/trial — danach den Schlüssel unter Konto & Zugang hinzufügen.',
     commandHelpHint: ({ command }) => `„wrapper-scionos ${command} --help“ zeigt nur diesen Befehl.`,
+    servicePaused: ({ service }) => `Der Dienst ${service} ist vorübergehend pausiert. Verwenden Sie stattdessen --service routerlab.`,
     routes: {
       home: 'ScioNos Wrapper',
       desktop: 'Claude Desktop / Cowork',

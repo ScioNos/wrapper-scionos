@@ -83,8 +83,24 @@ jobs:
           npm install --prefix "$PREFIX" "./$TARBALL"
           "$PREFIX/node_modules/.bin/wrapper-scionos" --version
           "$PREFIX/node_modules/.bin/wrapper-scionos" --service llm --version
-          "$PREFIX/node_modules/.bin/wrapper-scionos" --service llm doctor --json
-          "$PREFIX/node_modules/.bin/wrapper-scionos" doctor --service llm --json
+          check_doctor_without_token() {
+            local report status=0
+            report=$("$PREFIX/node_modules/.bin/wrapper-scionos" "$@" --json) || status=$?
+            if [[ "$status" != 1 ]]; then
+              echo "Expected doctor to exit 1 without a token, got $status" >&2
+              return 1
+            fi
+            node -e '
+              const assert = require("node:assert/strict");
+              const report = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+              assert.equal(report.command, "doctor");
+              assert.equal(report.ok, false);
+              assert.equal(report.data.token.service, "llm");
+              assert.equal(report.data.token.present, false);
+            ' <<< "$report"
+          }
+          check_doctor_without_token --service llm doctor
+          check_doctor_without_token doctor --service llm
           "$PREFIX/node_modules/.bin/scionos" --service routerlab --version
           npx --yes --package "./$TARBALL" wrapper-scionos --version
           npx --yes --package "./$TARBALL" wrapper-scionos --service llm --version

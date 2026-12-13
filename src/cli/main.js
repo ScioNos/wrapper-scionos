@@ -3,7 +3,8 @@ import { CliUsageError, COMMON_OPTION_DEFINITIONS, emitOptionDeprecations, isRec
 import { warnDeprecationOnce } from './deprecations.js';
 import { getLocalizedMenuRoutes, applyMenuControl, askMenu, askSelect, askYesNo, formatBreadcrumb, formatServiceHealthAlert, resolveNavigation } from './menu.js';
 import { LANGUAGE_LABELS, LANGUAGE_MENU_TITLE, SUPPORTED_LANGUAGES, translate, translateHelp } from './i18n.js';
-import { requireServiceConfig } from '../routerlab/services.js';
+import { requireServiceConfig, resolveServiceEnvToken } from '../routerlab/services.js';
+import { getStoredTokenStatus } from '../security/token-store.js';
 import { findStrategy, getClaudeCodeSubagentModels, isSupportedClaudeCodeSubagentModel } from '../routerlab/strategies.js';
 import { print } from './commands/output.js';
 import { handleAuth } from './commands/auth.js';
@@ -88,13 +89,16 @@ export function resolveCommandInvocation(argv) {
   return { command: null, rest: argv };
 }
 
+let currentLanguage = 'en';
+
 export async function main(argv) {
   const { command, rest } = resolveCommandInvocation(argv);
   const options = parseOptions(rest);
+  currentLanguage = options.language ?? 'en';
   emitOptionDeprecations(options);
 
   if (command?.name === 'help' || options.help) {
-    showHelp(options);
+    showHelp(options, command?.name === 'help' ? null : command);
     return;
   }
   if (options.version) {
@@ -131,13 +135,24 @@ export async function main(argv) {
   // be supplied after `--`, so reject all implicit positionals and options.
   const unknownOptions = options.positionals.filter((arg) => String(arg).startsWith('-') && arg !== '--');
   if (unknownOptions.length > 0) {
-    throw usageError('Unknown option(s): ' + unknownOptions.join(', '));
+    throw usageError(translate(currentLanguage, 'unknownOptions', { options: unknownOptions.join(', ') }));
   }
   rejectPositionals(options, 0, 'claude-code');
   validateOptions('claude-code', null, options, new Set(['service', 'strategy', 'noPrompt']));
   validateClaudeOptions(options);
   options.command = 'claude-code';
   await handleClaudeCode(options, pkg.version);
+}
+
+export function hasAnyToken(serviceValue, env = process.env) {
+  try {
+    if (resolveServiceEnvToken(serviceValue, env)?.token) return true;
+  } catch { /* fall through to stored token */ }
+  try {
+    return Boolean(getStoredTokenStatus(serviceValue).stored);
+  } catch {
+    return false;
+  }
 }
 
 export function shouldOpenInteractiveMenu(options) {
@@ -257,30 +272,61 @@ function validateOptions(name, action, options, allowed) {
   for (const option of options.providedOptions) {
     if (option === 'language') continue;
     if (!allowed.has(option)) {
-      throw usageError((OPTION_LABELS[option] ?? option) + ' is not valid for ' + name + (action ? ' ' + action : '') + '.');
+      throw usageError(translate(currentLanguage, 'optionNotValid', { option: OPTION_LABELS[option] ?? option, invocation: name + (action ? ' ' + action : '') }));
     }
   }
+}
+
+export function suggestCommand(value) {
+  const input = String(value ?? '').toLowerCase();
+  if (!input || input.startsWith('-')) return null;
+  let best = null;
+  for (const name of COMMANDS.keys()) {
+    const distance = editDistance(input, name);
+    if (distance <= 2 && (!best || distance < best.distance)) best = { name, distance };
+  }
+  return best?.name ?? null;
+}
+
+function editDistance(a, b) {
+  const rows = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j += 1) rows[0][j] = j;
+  for (let i = 1; i <= a.length; i += 1) {
+    for (let j = 1; j <= b.length; j += 1) {
+      rows[i][j] = Math.min(
+        rows[i - 1][j] + 1,
+        rows[i][j - 1] + 1,
+        rows[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    }
+  }
+  return rows[a.length][b.length];
 }
 
 function rejectPositionals(options, allowedCount, invocation) {
   const extras = options.positionals.slice(allowedCount);
   if (extras.length > 0) {
-    throw usageError('Unexpected argument' + (extras.length > 1 ? 's' : '') + ' for ' + invocation + ': ' + extras.join(' '));
+    const suggestion = suggestCommand(extras[0]);
+    const hint = suggestion ? ' ' + translate(currentLanguage, 'didYouMean', { suggestion }) : '';
+    throw usageError(translate(currentLanguage, 'unexpectedArgument', { invocation, extras: extras.join(' ') }) + hint);
   }
 }
 
 function usageError(message) {
-  return new CliUsageError(message + '\nRun "wrapper-scionos --help" for usage.');
+  return new CliUsageError(message + '\n' + translate(currentLanguage, 'usageHint'));
 }
 
-function showHelp(options = {}) {
+function showHelp(options = {}, command = null) {
   const texts = translateHelp(options.language);
+  const commandRows = command
+    ? formatCommandHelp(texts, command)
+    : formatCommandHelp(texts);
   const help = [
     'wrapper-scionos v' + pkg.version,
     texts.tagline,
     '',
     texts.commandsTitle,
-    formatCommandHelp(texts),
+    commandRows,
     '',
     texts.optionsTitle,
     formatOptionHelp(texts),
@@ -292,10 +338,13 @@ function showHelp(options = {}) {
   if (options.json) print({ help }, { ...options, command: 'help' });
   else console.log(help);
 }
-function formatCommandHelp(texts = translateHelp('en')) {
+function formatCommandHelp(texts = translateHelp('en'), onlyCommand = null) {
+  const definitions = onlyCommand
+    ? COMMAND_DEFINITIONS.filter((command) => command.name === onlyCommand.name)
+    : COMMAND_DEFINITIONS;
   const rows = [
-    ['wrapper-scionos', texts.menu],
-    ...COMMAND_DEFINITIONS.map((command) => [command.usage, texts.commands[command.name] ?? command.description]),
+    ...(onlyCommand ? [] : [['wrapper-scionos', texts.menu]]),
+    ...definitions.map((command) => [command.usage, texts.commands[command.name] ?? command.description]),
   ];
   const width = Math.max(...rows.map(([usage]) => usage.length)) + 2;
   return rows.map(([usage, description]) => `  ${usage.padEnd(width, ' ')}${description}`).join('\n');
@@ -346,7 +395,7 @@ export async function handleInteractiveMenu(options, overrides = {}) {
           version: routeId === 'home' ? pkg.version : null,
           language,
           helpMode: routeId === 'home' ? 'home' : 'compact',
-          message: `${translate(language, 'serviceActive', { service: service.label })}\n\n${route.message}`,
+          message: `${translate(language, 'serviceActive', { service: service.label })}${routeId === 'home' && !hasAnyToken(service.value) ? '\n\n' + translate(language, 'firstLaunch') : ''}\n\n${route.message}`,
         });
         const next = resolveNavigation(routeId, action);
         if (next.kind === 'exit') { if (await app.exit()) return; continue; }

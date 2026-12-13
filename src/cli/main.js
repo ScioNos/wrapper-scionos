@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { CliUsageError, COMMON_OPTION_DEFINITIONS, emitOptionDeprecations, isRecognizedWrapperOption, optionConsumesNextArgument, parseOptions } from './args.js';
 import { warnDeprecationOnce } from './deprecations.js';
 import { getLocalizedMenuRoutes, applyMenuControl, askMenu, askSelect, askYesNo, formatBreadcrumb, formatServiceHealthAlert, resolveNavigation } from './menu.js';
-import { LANGUAGE_LABELS, LANGUAGE_MENU_TITLE, SUPPORTED_LANGUAGES, translate } from './i18n.js';
+import { LANGUAGE_LABELS, LANGUAGE_MENU_TITLE, SUPPORTED_LANGUAGES, translate, translateHelp } from './i18n.js';
 import { requireServiceConfig } from '../routerlab/services.js';
 import { findStrategy, getClaudeCodeSubagentModels, isSupportedClaudeCodeSubagentModel } from '../routerlab/strategies.js';
 import { print } from './commands/output.js';
@@ -274,39 +274,37 @@ function usageError(message) {
 }
 
 function showHelp(options = {}) {
+  const texts = translateHelp(options.language);
   const help = [
     'wrapper-scionos v' + pkg.version,
-    'Extensible ScioNos CLI wrapper for RouterLab-backed coding assistants.',
+    texts.tagline,
     '',
-    'Commands:',
-    formatCommandHelp(),
+    texts.commandsTitle,
+    formatCommandHelp(texts),
     '',
-    'Options:',
-    formatOptionHelp(),
+    texts.optionsTitle,
+    formatOptionHelp(texts),
     '',
-    'Global options may appear before or after a command. Arguments after -- are passed through for Claude Code, Codex launch, and OpenCode; other commands reject them.',
-    'Claude Desktop: use apply-proxy; direct profiles are refused because they expose the RouterLab token.',
-    'Interactive: structured terminal console; native sessions return to home. Small or redirected terminals use the linear menu.',
-    'Codex App (Windows/macOS): auth login first; launch --dry-run previews, launch --yes activates until interruption; restore --yes recovers an abandoned session. Linux is unsupported.',
+    ...texts.notes,
     uiText(options.language, 'keys'),
     '',
   ].join('\n');
   if (options.json) print({ help }, { ...options, command: 'help' });
   else console.log(help);
 }
-function formatCommandHelp() {
+function formatCommandHelp(texts = translateHelp('en')) {
   const rows = [
-    ['wrapper-scionos', 'Open interactive app menu'],
-    ...COMMAND_DEFINITIONS.map((command) => [command.usage, command.description]),
+    ['wrapper-scionos', texts.menu],
+    ...COMMAND_DEFINITIONS.map((command) => [command.usage, texts.commands[command.name] ?? command.description]),
   ];
   const width = Math.max(...rows.map(([usage]) => usage.length)) + 2;
   return rows.map(([usage, description]) => `  ${usage.padEnd(width, ' ')}${description}`).join('\n');
 }
 
-function formatOptionHelp() {
+function formatOptionHelp(texts = translateHelp('en')) {
   const rows = COMMON_OPTION_DEFINITIONS.map((option) => {
     const flags = option.flags.join(', ');
-    return [`${flags}${option.value ? ` ${option.value}` : ''}`, option.description];
+    return [`${flags}${option.value ? ` ${option.value}` : ''}`, texts.options[option.flags[0]] ?? option.description];
   });
   const width = Math.max(...rows.map(([usage]) => usage.length)) + 2;
   return rows.map(([usage, description]) => `  ${usage.padEnd(width, ' ')}${description}`).join('\n');

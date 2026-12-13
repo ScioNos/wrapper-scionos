@@ -442,3 +442,19 @@ test('implicit launch rejects command and option typos', async () => {
   await assert.rejects(() => main(['doctro']), /Unexpected argument for claude-code: doctro/);
   await assert.rejects(() => main(['--servcie', 'llm']), /Unknown option\(s\): --servcie/);
 });
+
+test('help text is localized in English, French and German', async () => {
+  const { translateHelp } = await import('../src/cli/i18n.js');
+  const en = translateHelp('en');
+  const fr = translateHelp('fr');
+  const de = translateHelp('de');
+  assert.equal(en.commandsTitle, 'Commands:');
+  assert.equal(fr.commandsTitle, 'Commandes :');
+  assert.equal(de.commandsTitle, 'Befehle:');
+  for (const texts of [en, fr, de]) {
+    assert.deepEqual(Object.keys(texts.commands).sort(), Object.keys(en.commands).sort());
+    assert.deepEqual(Object.keys(texts.options).sort(), Object.keys(en.options).sort());
+    assert.equal(texts.notes.length, en.notes.length);
+  }
+  assert.equal(translateHelp('xx').commandsTitle, 'Commands:');
+});

@@ -191,6 +191,7 @@ Der Katalog ist temporär, enthält keine Zugangsdaten und wird nach dem Kindpro
 ```bash
 wrapper-scionos opencode --service llm
 wrapper-scionos opencode --service llm --strategy divers --model glm-5.3
+wrapper-scionos opencode --service llm --model gpt-6.3-astra -- run "Dieses Repository zusammenfassen"
 wrapper-scionos opencode --service routerlab --strategy trial --model deepseek-v4.1-flash-trial
 ```
 

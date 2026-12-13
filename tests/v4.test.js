@@ -158,6 +158,7 @@ test('central command registry drives non-interactive help and diagnostic comman
     await main(['strategies', '--json']);
     await main(['auth', 'status', '--json']);
     await main(['doctor', '--json']);
+    process.exitCode = undefined;
     await main(['codex', 'status', '--json']);
     await main(['codex', 'template', '--json']);
     await main(['claude-desktop', 'status', '--json']);

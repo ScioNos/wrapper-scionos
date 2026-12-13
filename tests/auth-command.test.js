@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleAuth, resolveOptionFirstToken } from '../src/cli/commands/auth.js';
+import { handleDoctor } from '../src/cli/commands/doctor.js';
 import { requireServiceConfig } from '../src/routerlab/services.js';
 
 function captureJsonOutput() {
@@ -182,6 +183,40 @@ test('auth test and failed logout report ok:false and exit code 1', async () => 
     }, {
       getStoredTokenStatusFn: () => ({ stored: false }),
       deleteStoredTokenFn: () => false,
+    });
+    assert.equal(capture.output[2].ok, true);
+    assert.equal(process.exitCode, undefined);
+  } finally {
+    process.exitCode = previousExitCode;
+    capture.restore();
+  }
+});
+
+test('doctor fails only when no token is available or migration is required', async () => {
+  const capture = captureJsonOutput();
+  const previousExitCode = process.exitCode;
+  try {
+    process.exitCode = undefined;
+    await handleDoctor({ service: 'routerlab', json: true, command: 'doctor' }, {
+      getStoredTokenStatusFn: () => ({ stored: false, migrationRequired: false }),
+      resolveServiceEnvTokenFn: () => ({ token: null, envKey: null, source: null }),
+    });
+    assert.equal(capture.output[0].ok, false);
+    assert.equal(capture.output[0].data.token.present, false);
+    assert.equal(process.exitCode, 1);
+
+    process.exitCode = undefined;
+    await handleDoctor({ service: 'routerlab', json: true, command: 'doctor' }, {
+      getStoredTokenStatusFn: () => ({ stored: true, migrationRequired: true }),
+      resolveServiceEnvTokenFn: () => ({ token: null, envKey: null, source: null }),
+    });
+    assert.equal(capture.output[1].ok, false);
+    assert.equal(process.exitCode, 1);
+
+    process.exitCode = undefined;
+    await handleDoctor({ service: 'routerlab', json: true, command: 'doctor' }, {
+      getStoredTokenStatusFn: () => ({ stored: true, migrationRequired: false }),
+      resolveServiceEnvTokenFn: () => ({ token: null, envKey: null, source: null }),
     });
     assert.equal(capture.output[2].ok, true);
     assert.equal(process.exitCode, undefined);

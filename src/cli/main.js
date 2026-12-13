@@ -337,6 +337,7 @@ function showHelp(options = {}, command = null) {
     formatOptionHelp(texts),
     '',
     ...texts.notes,
+    ...(isServicePaused('llm') ? [translate(options.language, 'servicePaused', { service: 'llm' })] : []),
     uiText(options.language, 'keys'),
     '',
   ].join('\n');

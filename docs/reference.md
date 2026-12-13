@@ -117,28 +117,31 @@ wrapper-scionos --lang de
 
 ## Main commands
 
+> The `llm` service is temporarily paused. Use `--service routerlab` with a RouterLab key. You can still check or remove your stored LLM key with `auth status --service llm` or `auth logout --service llm`. The LLM catalogues below are for reference while the service is paused.
+
 ```bash
 # Clients
+wrapper-scionos codex --help --lang en
 wrapper-scionos claude-code --service routerlab --strategy aws
-wrapper-scionos claude-code --service llm --strategy divers
-wrapper-scionos claude-desktop apply-proxy --service llm --yes
-wrapper-scionos claude-desktop proxy --service llm
-wrapper-scionos codex launch --service llm
-wrapper-scionos opencode --service llm --model gpt-6.3-astra -- run "Summarize this repository"
+wrapper-scionos claude-code --service routerlab --strategy open-source
+wrapper-scionos claude-desktop apply-proxy --service routerlab --yes
+wrapper-scionos claude-desktop proxy --service routerlab
+wrapper-scionos codex launch --service routerlab
+wrapper-scionos opencode --service routerlab --model gpt-6.3-astra -- run "Summarize this repository"
 
 # Authentication and diagnostics
 wrapper-scionos auth login --service routerlab
 wrapper-scionos auth status --service llm
 wrapper-scionos auth logout --service routerlab
-wrapper-scionos doctor --service llm
+wrapper-scionos doctor --service routerlab
 wrapper-scionos strategies --service routerlab
 ```
 
 Run `wrapper-scionos --help` for the authoritative command and option reference. Global options work before or after a command:
 
 ```bash
-wrapper-scionos --service llm doctor
-wrapper-scionos doctor --service llm
+wrapper-scionos --service routerlab doctor
+wrapper-scionos doctor --service routerlab
 ```
 
 Arguments after `--` are passed to the native client for launch commands (`claude-code`, `codex launch`, and `opencode`). Other commands reject passthrough arguments. The wrapper stops parsing at the boundary for commands that support it. Invalid commands or options return code `2`; runtime failures return `1`; interrupted prompts return `130`.
@@ -184,7 +187,6 @@ Codex is launched directly against the selected RouterLab Responses endpoint:
 
 ```bash
 wrapper-scionos codex launch --service routerlab
-wrapper-scionos codex launch --service llm
 ```
 
 On `routerlab`, interactive launch first selects **OpenAI GPT-6**, **Open Source**, or **Trial**, then opens Codex with that family's temporary verified catalogue. The native `/model` selector changes models within the selected family. Preferred family defaults are `gpt-6.2-sol`, `deepseek-v4.1-flash-1017`, and `deepseek-v4.1-flash-trial`; if a family’s preferred model is unavailable, interactive mode requires an explicit choice from its available models, even when only one remains. Non-interactive mode fails with instructions to provide `--model <id>`. An explicit unavailable model always fails.
@@ -201,9 +203,9 @@ The catalogue is written to a temporary startup file, contains no credentials, a
 ### OpenCode CLI
 
 ```bash
-wrapper-scionos opencode --service llm
-wrapper-scionos opencode --service llm --strategy divers --model glm-5.3
-wrapper-scionos opencode --service llm --model gpt-6.3-astra -- run "Summarize this repository"
+wrapper-scionos opencode --service routerlab
+wrapper-scionos opencode --service routerlab --strategy open-source --model glm-5.3
+wrapper-scionos opencode --service routerlab --model gpt-6.3-astra -- run "Summarize this repository"
 wrapper-scionos opencode --service routerlab --strategy trial --model deepseek-v4.1-flash-trial
 ```
 

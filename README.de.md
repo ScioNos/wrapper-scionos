@@ -106,7 +106,7 @@ RouterLab-Zugang und -Verbrauch sind von Ihren Abonnements bei den ursprünglich
 <details>
 <summary>Ich habe bereits Zugang zum Dienst <code>llm</code>. Welchen Befehl soll ich verwenden?</summary>
 
-Starten Sie `npx wrapper-scionos@8.1.3 --service llm --lang de` mit dem API-Schlüssel dieses Dienstes. `routerlab` und `llm` haben getrennte Schlüssel und Kataloge; wählen Sie den Dienst beim Start des Wrappers. [Dienstreferenz](./docs/reference.de.md#dienste-und-authentifizierung).
+Der Dienst `llm` ist vorübergehend pausiert. Verwenden Sie `--service routerlab` mit einem RouterLab-Schlüssel. Mit `auth status --service llm` oder `auth logout --service llm` können Sie den gespeicherten LLM-Schlüssel weiterhin prüfen oder entfernen. [Dienstreferenz](./docs/reference.de.md#dienste-und-authentifizierung).
 
 </details>
 

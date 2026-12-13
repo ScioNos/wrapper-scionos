@@ -4,12 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## 8.1.3 - 2026-12-13
 
+### Added
+
+- Localize help in English, French and German. Show help for individual commands, suggest corrections for mistyped commands and guide first-time users without a token.
+- Add the OpenCode Astra example to the German reference.
+
 ### Fixed
 
 - Return exit code 1 and `ok: false` when `auth test` or `strategies` reports an invalid token, when `auth logout` fails to delete a stored token, or when `doctor` detects a missing token or a required migration.
 
 ### Changed
 
+- Temporarily pause the `llm` service. Use `--service routerlab` for launches. LLM account status and logout remain available.
 - Use GPT 6.3 Astra (`gpt-6.3-astra`) for Fable on RouterLab and LLM, including RouterLab's Special strategy. Sol, Terra and Luna keep their existing versions.
 
 ## 8.1.2 - 2026-12-10

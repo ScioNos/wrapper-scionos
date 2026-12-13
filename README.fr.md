@@ -106,7 +106,7 @@ L’accès et la consommation RouterLab sont distincts de vos abonnements auprè
 <details>
 <summary>J’ai déjà un accès au service <code>llm</code>. Quelle commande utiliser ?</summary>
 
-Lancez `npx wrapper-scionos@8.1.3 --service llm --lang fr` avec la clé API de ce service. `routerlab` et `llm` ont des clés et des catalogues distincts ; choisissez votre service au démarrage du wrapper. [Référence des services](./docs/reference.fr.md#services-et-authentification).
+Le service `llm` est temporairement en pause. Utilisez `--service routerlab` avec une clé RouterLab. Vous pouvez toujours vérifier ou supprimer la clé LLM enregistrée avec `auth status --service llm` ou `auth logout --service llm`. [Référence des services](./docs/reference.fr.md#services-et-authentification).
 
 </details>
 

@@ -506,3 +506,13 @@ test('paused llm service still permits auth status and logout previews', async (
   ]);
   assert.equal(reports[1].data.dryRun, true);
 });
+
+test('command help stays localized and accessible when llm is paused', async (t) => {
+  const log = t.mock.method(console, 'log', () => {});
+  await main(['codex', '--help', '--lang', 'fr', '--service', 'llm', '--json']);
+  const { data: { help } } = JSON.parse(log.mock.calls[0].arguments[0]);
+  assert.match(help, /Commandes :/);
+  assert.match(help, /wrapper-scionos codex launch/);
+  assert.doesNotMatch(help, /wrapper-scionos opencode/);
+  assert.match(help, /temporairement en pause.*--service routerlab/);
+});

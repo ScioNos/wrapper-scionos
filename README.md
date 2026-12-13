@@ -106,7 +106,7 @@ RouterLab access and consumption are separate from your subscriptions with the o
 <details>
 <summary>I already have access to the <code>llm</code> service. What should I run?</summary>
 
-Use `npx wrapper-scionos@8.1.3 --service llm --lang en` and that service's API key. `routerlab` and `llm` have separate keys and catalogues; select your service when starting the wrapper. [Service reference](./docs/reference.md#services-and-authentication).
+The `llm` service is temporarily paused. Use `--service routerlab` with a RouterLab key. You can still check or remove your stored LLM key with `auth status --service llm` or `auth logout --service llm`. [Service reference](./docs/reference.md#services-and-authentication).
 
 </details>
 

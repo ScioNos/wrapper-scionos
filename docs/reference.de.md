@@ -117,19 +117,22 @@ wrapper-scionos --lang de
 
 ## Wichtige Befehle
 
+> Der Dienst `llm` ist vorübergehend pausiert. Verwenden Sie `--service routerlab` mit einem RouterLab-Schlüssel. Mit `auth status --service llm` oder `auth logout --service llm` können Sie den gespeicherten LLM-Schlüssel weiterhin prüfen oder entfernen. Die folgenden LLM-Kataloge dienen während der Pause als Referenz.
+
 ```bash
 # Clients
+wrapper-scionos codex --help --lang de
 wrapper-scionos claude-code --service routerlab --strategy aws
-wrapper-scionos claude-code --service llm --strategy divers
-wrapper-scionos claude-desktop apply-proxy --service llm --yes
-wrapper-scionos claude-desktop proxy --service llm
-wrapper-scionos codex launch --service llm
-wrapper-scionos opencode --service llm --model gpt-6.3-astra -- run "Dieses Repository zusammenfassen"
+wrapper-scionos claude-code --service routerlab --strategy open-source
+wrapper-scionos claude-desktop apply-proxy --service routerlab --yes
+wrapper-scionos claude-desktop proxy --service routerlab
+wrapper-scionos codex launch --service routerlab
+wrapper-scionos opencode --service routerlab --model gpt-6.3-astra -- run "Dieses Repository zusammenfassen"
 
 # Authentifizierung und Diagnose
 wrapper-scionos auth login --service routerlab
 wrapper-scionos auth status --service llm
-wrapper-scionos doctor --service llm
+wrapper-scionos doctor --service routerlab
 wrapper-scionos strategies --service routerlab
 ```
 
@@ -172,7 +175,6 @@ Bei RouterLab Standard verwendet die Claude-Code-Strategie **Special** `gpt-6.3-
 
 ```bash
 wrapper-scionos codex launch --service routerlab
-wrapper-scionos codex launch --service llm
 ```
 
 Auf `routerlab` wählen Sie beim interaktiven Start zuerst **OpenAI GPT-6**, **Open Source** oder **Trial**. Danach startet Codex mit dem temporären geprüften Katalog dieser Familie. Der native `/model`-Selektor wechselt Modelle innerhalb der gewählten Familie. Die bevorzugten Modelle sind `gpt-6.2-sol`, `deepseek-v4.1-flash-1017` und `deepseek-v4.1-flash-trial`; fehlt das bevorzugte Modell, verlangt der interaktive Modus eine explizite Auswahl aus den verfügbaren Modellen, auch bei nur einem Modell. Nicht interaktiv wird der Start mit einem Hinweis auf `--model <id>` abgebrochen. Ein nicht verfügbares explizites Modell führt immer zu einem Fehler.
@@ -189,9 +191,9 @@ Der Katalog ist temporär, enthält keine Zugangsdaten und wird nach dem Kindpro
 ### OpenCode CLI
 
 ```bash
-wrapper-scionos opencode --service llm
-wrapper-scionos opencode --service llm --strategy divers --model glm-5.3
-wrapper-scionos opencode --service llm --model gpt-6.3-astra -- run "Dieses Repository zusammenfassen"
+wrapper-scionos opencode --service routerlab
+wrapper-scionos opencode --service routerlab --strategy open-source --model glm-5.3
+wrapper-scionos opencode --service routerlab --model gpt-6.3-astra -- run "Dieses Repository zusammenfassen"
 wrapper-scionos opencode --service routerlab --strategy trial --model deepseek-v4.1-flash-trial
 ```
 

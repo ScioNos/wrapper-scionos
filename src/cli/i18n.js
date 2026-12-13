@@ -31,6 +31,7 @@ const TRANSLATIONS = Object.freeze({
     unavailableOption: ({ value }) => `"${value}" is not an available option.`,
     helpHome: '↑↓ navigate • Enter select • key/text select • 0/b/back exit • q/quit/exit quit • Esc quit',
     helpCompact: '↑↓ navigate • Enter select • 0/b/back back • q/quit/exit quit • Esc back',
+    servicePaused: ({ service }) => `The ${service} service is temporarily paused. Use --service routerlab instead.`,
     routes: {
       home: 'ScioNos Wrapper',
       desktop: 'Claude Desktop / Cowork',
@@ -95,6 +96,7 @@ const TRANSLATIONS = Object.freeze({
     unavailableOption: ({ value }) => `"${value}" n’est pas une option disponible.`,
     helpHome: '↑↓ naviguer • Entrée sélectionner • touche/texte sélectionner • 0/b/back quitter • q/quit/exit quitter • Échap quitter',
     helpCompact: '↑↓ naviguer • Entrée sélectionner • 0/b/back retour • q/quit/exit quitter • Échap retour',
+    servicePaused: ({ service }) => `Le service ${service} est temporairement en pause. Utilisez --service routerlab à la place.`,
     routes: {
       home: 'ScioNos Wrapper',
       desktop: 'Claude Desktop / Cowork',
@@ -159,6 +161,7 @@ const TRANSLATIONS = Object.freeze({
     unavailableOption: ({ value }) => `„${value}“ ist keine verfügbare Option.`,
     helpHome: '↑↓ navigieren • Enter auswählen • Taste/Text auswählen • 0/b/back beenden • q/quit/exit beenden • Esc beenden',
     helpCompact: '↑↓ navigieren • Enter auswählen • 0/b/back zurück • q/quit/exit beenden • Esc zurück',
+    servicePaused: ({ service }) => `Der Dienst ${service} ist vorübergehend pausiert. Verwenden Sie stattdessen --service routerlab.`,
     routes: {
       home: 'ScioNos Wrapper',
       desktop: 'Claude Desktop / Cowork',

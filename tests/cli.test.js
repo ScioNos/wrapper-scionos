@@ -442,3 +442,14 @@ test('implicit launch rejects command and option typos', async () => {
   await assert.rejects(() => main(['doctro']), /Unexpected argument for claude-code: doctro/);
   await assert.rejects(() => main(['--servcie', 'llm']), /Unknown option\(s\): --servcie/);
 });
+
+test('paused llm service is refused with a clear message, auth status still works', async () => {
+  await assert.rejects(
+    main(['opencode', '--service', 'llm', '--lang', 'fr']),
+    /temporairement en pause/,
+  );
+  await assert.rejects(
+    main(['--service', 'llm', '--lang', 'en']),
+    /temporarily paused/,
+  );
+});

@@ -1,6 +1,13 @@
 import { warnDeprecationOnce } from '../cli/deprecations.js';
 
 export const DEFAULT_SERVICE = 'routerlab';
+// Services temporarily paused by the maintainer: code and configuration stay
+// in place so reactivation is a one-line change. Remove the entry to resume.
+export const PAUSED_SERVICES = Object.freeze(['llm']);
+
+export function isServicePaused(serviceValue = DEFAULT_SERVICE) {
+  return PAUSED_SERVICES.includes(normalizeServiceValue(serviceValue));
+}
 export const DEFAULT_ANTHROPIC_VERSION = '2023-06-01';
 export const LEGACY_TOKEN_ENV_KEY = 'ANTHROPIC_AUTH_TOKEN';
 export const LEGACY_BASE_URL_ENV_KEY = 'ANTHROPIC_BASE_URL';

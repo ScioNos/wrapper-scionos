@@ -4,7 +4,7 @@ This record covers stable release [8.0.0](https://github.com/ScioNos/wrapper-sci
 
 ## Stable release acceptance — 5 November 2026
 
-The release promotes the structured console and six client integrations to `8.0.0`, retains Node.js 24.x, and includes the post-beta lifecycle, restoration and transport fixes. RouterLab AWS Haiku now uses the exact identifier `aws-claude-haiku-5.5`. The shared RouterLab OpenAI catalogue is ordered Astra, Sol, Terra, Luna (`gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-luna`); Claude maps Sonnet to Terra, and Codex CLI/App and OpenCode retain Sol as their preferred OpenAI/default model. RouterLab LLM model definitions are unchanged.
+The release promotes the structured console and six client integrations to `8.0.0`, retains Node.js 24.x, and includes the post-beta lifecycle, restoration and transport fixes. RouterLab AWS Haiku now uses the exact identifier `aws-claude-haiku-5.5`. The shared RouterLab OpenAI catalogue is ordered Astra, Sol, Terra, Luna (Astra, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-luna`); Claude maps Sonnet to Terra, and Codex CLI/App and OpenCode retain Sol as their preferred OpenAI/default model. RouterLab LLM model definitions are unchanged.
 
 The maintainer confirmed in the 5 November release discussion that the previously identified real-service, GUI application and terminal acceptance work was complete. This is maintainer-reported acceptance, separate from the isolated automated checks below; those checks do not contact production RouterLab inference or change personal application configuration.
 

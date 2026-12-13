@@ -7,7 +7,6 @@ import {
   AWS_HAIKU_MODEL_ID,
   KIMI_K31_PRO_MODEL,
   LEGACY_AWS_HAIKU_MODEL_ID,
-  ROUTERLAB_GPT_ASTRA_MODEL,
   ROUTERLAB_GPT_SOL_MODEL,
   findStrategy,
 } from '../routerlab/strategies.js';
@@ -38,7 +37,6 @@ const CONFIG_FILE = 'claude_desktop_config.json';
 const CONFIG_LIBRARY_DIR = 'configLibrary';
 const PREVIOUS_ROUTERLAB_DESKTOP_MODELS = new Map([
   [AWS_HAIKU_MODEL_ID, LEGACY_AWS_HAIKU_MODEL_ID],
-  [ROUTERLAB_GPT_ASTRA_MODEL, 'gpt-6-astra'],
   [ROUTERLAB_GPT_SOL_MODEL, 'gpt-6.1-sol'],
   [KIMI_K31_PRO_MODEL, 'qwen3.8-max'],
   ['deepseek-v4.1-flash-1017', 'deepseek-v4.1-flash'],

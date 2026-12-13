@@ -124,7 +124,7 @@ wrapper-scionos claude-code --service llm --strategy divers
 wrapper-scionos claude-desktop apply-proxy --service llm --yes
 wrapper-scionos claude-desktop proxy --service llm
 wrapper-scionos codex launch --service llm
-wrapper-scionos opencode --service llm --model gpt-6-astra -- run "Summarize this repository"
+wrapper-scionos opencode --service llm --model gpt-6.3-astra -- run "Summarize this repository"
 
 # Authentication and diagnostics
 wrapper-scionos auth login --service routerlab
@@ -167,16 +167,16 @@ The wrapper uses the intersection of the service allowlist and the verified `GET
 | Strategy | Fable | Haiku | Sonnet | Opus |
 | --- | --- | --- | --- | --- |
 | `claude` | `claude-fable-5` | `claude-haiku-4-5` | `claude-sonnet-5` | `claude-opus-5` |
-| `claude-gpt` | `gpt-6-astra` | `gpt-5.6-luna` | `gpt-5.6-terra` | `gpt-5.6-sol` |
+| `claude-gpt` | `gpt-6.3-astra` | `gpt-5.6-luna` | `gpt-5.6-terra` | `gpt-5.6-sol` |
 | `divers` | `deepseek-v4.1-flash` | `gemini-3.8-flash` | `glm-5.3` | `glm-5.3-flash` |
 
 The `llm` sub-agent picker supports `claude-haiku-4-5`, `glm-5.3-flash`, `deepseek-v4.1-flash` and `gpt-5.6-luna` when discovered and authorized.
 
-For `routerlab`, Claude Code offers Claude Native, AWS Claude, OpenAI GPT, Open Source and Trial strategies. Claude Native uses `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5`, with Haiku 5.5 as its default subagent. This strategy requires Claude Code `>=2.1.293`; CI validates with `2.1.296`. OpenAI GPT uses `gpt-6.2-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `gpt-6-luna` for Haiku and the default subagent. Open Source includes `deepseek-v4.1-flash-1017`, `glm-5.3`, `glm-5.3-flash` and `kimi-k3.1-pro`. It uses DeepSeek for Fable, GLM Flash for Haiku and the default subagent, GLM for Sonnet, and Kimi K3.1 Pro for Opus. Trial includes `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial` and `MiniMax-M3-trial`; Claude Code fixes its subagent to `deepseek-v4.1-flash-trial`.
+For `routerlab`, Claude Code offers Claude Native, AWS Claude, OpenAI GPT, Open Source and Trial strategies. Claude Native uses `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5`, with Haiku 5.5 as its default subagent. This strategy requires Claude Code `>=2.1.293`; CI validates with `2.1.296`. OpenAI GPT uses `gpt-6.3-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `gpt-6-luna` for Haiku and the default subagent. Open Source includes `deepseek-v4.1-flash-1017`, `glm-5.3`, `glm-5.3-flash` and `kimi-k3.1-pro`. It uses DeepSeek for Fable, GLM Flash for Haiku and the default subagent, GLM for Sonnet, and Kimi K3.1 Pro for Opus. Trial includes `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial` and `MiniMax-M3-trial`; Claude Code fixes its subagent to `deepseek-v4.1-flash-trial`.
 
 AWS Claude uses `aws-claude-opus-5-5`, `aws-claude-sonnet-5-5` and `aws-claude-haiku-5-5`. Its default subagent is AWS Haiku 5.5. This strategy requires Claude Code `>=2.1.284`.
 
-On standard RouterLab, the **Special** Claude Code strategy uses `gpt-6.2-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `deepseek-v4.1-flash-1017` for Haiku and the default subagent. To launch it directly, run `wrapper-scionos claude --strategy special`.
+On standard RouterLab, the **Special** Claude Code strategy uses `gpt-6.3-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `deepseek-v4.1-flash-1017` for Haiku and the default subagent. To launch it directly, run `wrapper-scionos claude --strategy special`.
 
 ### Codex CLI
 
@@ -193,8 +193,8 @@ Without a selected family, the RouterLab launch default is **`gpt-6.2-sol`**. Th
 
 | Service | Allowlist |
 | --- | --- |
-| `routerlab` | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, `deepseek-v4.1-flash-1017`, `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`, `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial`, `MiniMax-M3-trial` |
-| `llm` | `gpt-5.6-sol`, `gpt-6-astra`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gemini-3.8-flash`, `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash` |
+| `routerlab` | `gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, `deepseek-v4.1-flash-1017`, `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`, `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial`, `MiniMax-M3-trial` |
+| `llm` | `gpt-5.6-sol`, `gpt-6.3-astra`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gemini-3.8-flash`, `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash` |
 
 The catalogue is written to a temporary startup file, contains no credentials, and is deleted after the child process exits. The removed `--direct`, `--proxy` and `--transport` options are no longer supported because direct access is now the only Codex transport.
 
@@ -203,7 +203,7 @@ The catalogue is written to a temporary startup file, contains no credentials, a
 ```bash
 wrapper-scionos opencode --service llm
 wrapper-scionos opencode --service llm --strategy divers --model glm-5.3
-wrapper-scionos opencode --service llm --model gpt-6-astra -- run "Summarize this repository"
+wrapper-scionos opencode --service llm --model gpt-6.3-astra -- run "Summarize this repository"
 wrapper-scionos opencode --service routerlab --strategy trial --model deepseek-v4.1-flash-trial
 ```
 

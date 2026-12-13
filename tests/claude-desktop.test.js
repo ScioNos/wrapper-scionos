@@ -61,19 +61,19 @@ test('Claude Desktop helper supports claude-desktop-debian Linux config paths', 
 test('Claude Desktop proxy routes expose valid Anthropic route ids and map to RouterLab strategy models', () => {
   const routes = modelRoutesForProxyStrategy('claude-gpt', 'routerlab');
   assert.deepEqual(routes.map((route) => route.routeId), [
-    'claude-6.2-astra',
+    'claude-6.3-astra',
     'claude-6-luna',
     'claude-6.1-terra',
     'claude-6.2-sol',
   ]);
   assert.deepEqual(routes.map((route) => route.upstreamModel), [
-    'gpt-6.2-astra',
+    'gpt-6.3-astra',
     'gpt-6-luna',
     'gpt-6.1-terra',
     'gpt-6.2-sol',
   ]);
   assert.deepEqual(routes.map((route) => route.labelOverride), [
-    'gpt-6.2-astra',
+    'gpt-6.3-astra',
     'gpt-6-luna',
     'gpt-6.1-terra',
     'gpt-6.2-sol',
@@ -135,7 +135,7 @@ test('Claude Desktop default local mapping exposes the selected RouterLab catalo
     'aws-claude-opus-5-5',
     'aws-claude-sonnet-5-5',
     'aws-claude-haiku-5-5',
-    'claude-6.2-astra',
+    'claude-6.3-astra',
     'claude-6.2-sol',
     'claude-6.1-terra',
     'claude-6-luna',
@@ -473,14 +473,14 @@ test('starting the Desktop proxy updates a managed profile with previous model r
   };
   const previousRoutes = [
     { routeId: 'aws-claude-haiku-5.5', upstreamModel: 'aws-claude-haiku-5.5', labelOverride: 'aws-claude-haiku-5.5' },
-    { routeId: 'claude-6-astra', upstreamModel: 'gpt-6-astra', labelOverride: 'gpt-6-astra' },
+    { routeId: 'claude-6.3-astra', upstreamModel: 'gpt-6.3-astra', labelOverride: 'gpt-6.3-astra' },
     { routeId: 'claude-6.1-sol', upstreamModel: 'gpt-6.1-sol', labelOverride: 'gpt-6.1-sol' },
     { routeId: 'claude-wen3.8-max', upstreamModel: 'qwen3.8-max', labelOverride: 'qwen3.8-max' },
     { routeId: 'claude-fable-5-open-source', upstreamModel: 'deepseek-v4.1-flash', labelOverride: 'Open Source - deepseek-v4.1-flash' },
   ];
   const refreshedRoutes = [
     { routeId: 'aws-claude-haiku-5-5', upstreamModel: 'aws-claude-haiku-5-5', labelOverride: 'aws-claude-haiku-5-5' },
-    { routeId: 'claude-6.2-astra', upstreamModel: 'gpt-6.2-astra', labelOverride: 'gpt-6.2-astra' },
+    { routeId: 'claude-6.3-astra', upstreamModel: 'gpt-6.3-astra', labelOverride: 'gpt-6.3-astra' },
     { routeId: 'claude-6.2-sol', upstreamModel: 'gpt-6.2-sol', labelOverride: 'gpt-6.2-sol' },
     { routeId: 'claude-kim3.1-pro', upstreamModel: 'kimi-k3.1-pro', labelOverride: 'kimi-k3.1-pro' },
     { routeId: 'claude-fable-5-open-source', upstreamModel: 'deepseek-v4.1-flash-1017', labelOverride: 'Open Source - deepseek-v4.1-flash-1017' },

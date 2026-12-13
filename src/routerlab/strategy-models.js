@@ -57,22 +57,16 @@ const DESKTOP_ROUTE_PREFIX_BY_ROLE = {
 
 export const MODEL_ROUTE_METADATA = {
   [ROUTERLAB_GPT_ASTRA_MODEL]: {
-    desktopRouteId: 'claude-6.2-astra',
+    desktopRouteId: 'claude-6.3-astra',
     label: ROUTERLAB_GPT_ASTRA_MODEL,
     codexModel: ROUTERLAB_GPT_ASTRA_MODEL,
-    codexDisplayName: 'GPT 6.2 Astra',
+    codexDisplayName: 'GPT 6.3 Astra',
   },
   [ROUTERLAB_GPT_SOL_MODEL]: {
     desktopRouteId: 'claude-6.2-sol',
     label: ROUTERLAB_GPT_SOL_MODEL,
     codexModel: ROUTERLAB_GPT_SOL_MODEL,
     codexDisplayName: 'GPT 6.2 Sol',
-  },
-  'gpt-6-astra': {
-    desktopRouteId: 'claude-6-astra',
-    label: 'gpt-6-astra',
-    codexModel: 'gpt-6-astra',
-    codexDisplayName: 'GPT 6 Astra',
   },
   'gpt-6.1-sol': {
     desktopRouteId: 'claude-6.1-sol',
@@ -425,8 +419,7 @@ export const DESKTOP_MODEL_ORDER = [
   'aws-claude-haiku-4-5',
   'aws-claude-opus-4-8',
   'aws-claude-sonnet-4-6',
-  'claude-6.2-astra',
-  'claude-6-astra',
+  'claude-6.3-astra',
   'claude-6.2-sol',
   'claude-6.1-sol',
   'claude-6.1-terra',
@@ -466,7 +459,6 @@ const CODEX_DISPLAY_NAMES = new Map([
   ['gpt-5.6-luna', 'GPT 5.6 Luna'],
   ['gpt-5.6-terra-pro', 'GPT 5.6 Terra Pro'],
   ['gpt-5.6-sol-pro', 'GPT 5.6 Sol Pro'],
-  ['gpt-6-astra', 'GPT 6 Astra'],
   ['gpt-6-sol', 'GPT 6 Sol'],
   ['gpt-6-luna', 'GPT 6 Luna'],
   ['kimi-k3', 'Kimi K3'],

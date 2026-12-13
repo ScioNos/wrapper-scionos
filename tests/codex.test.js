@@ -24,7 +24,7 @@ function nativeTempDir(t, label) {
 
 test('Codex allowlists stay service-scoped', () => {
   assert.deepEqual(CODEX_ALLOWED_MODELS.routerlab, [
-    'gpt-6.2-astra',
+    'gpt-6.3-astra',
     'gpt-6.2-sol',
     'gpt-6.1-terra',
     'gpt-6-luna',
@@ -40,7 +40,7 @@ test('Codex allowlists stay service-scoped', () => {
   ]);
   assert.deepEqual(CODEX_ALLOWED_MODELS.llm, [
     'gpt-5.6-sol',
-    'gpt-6-astra',
+    'gpt-6.3-astra',
     'gpt-5.6-terra',
     'gpt-5.6-luna',
     'gemini-3.8-flash',
@@ -101,11 +101,11 @@ test('Codex runtime catalog configures the GLM 5.3 models for the native picker'
 
 test('Codex runtime catalog configures the added RouterLab models for the native picker', () => {
   const catalog = buildCodexModelCatalog({
-    models: ['gpt-6.2-astra', 'gpt-6.1-terra', 'deepseek-v4.1-flash', 'qwen3.8-max', 'glm-5.3-flash', 'grok-4.6', 'gemini-3.8-flash'],
+    models: ['gpt-6.3-astra', 'gpt-6.1-terra', 'deepseek-v4.1-flash', 'qwen3.8-max', 'glm-5.3-flash', 'grok-4.6', 'gemini-3.8-flash'],
   });
 
   assert.deepEqual(catalog.models.map((entry) => entry.slug), [
-    'gpt-6.2-astra',
+    'gpt-6.3-astra',
     'gpt-6.1-terra',
     'deepseek-v4.1-flash',
     'qwen3.8-max',
@@ -114,7 +114,7 @@ test('Codex runtime catalog configures the added RouterLab models for the native
     'gemini-3.8-flash',
   ]);
   assert.deepEqual(catalog.models.map((entry) => entry.display_name), [
-    'GPT 6.2 Astra',
+    'GPT 6.3 Astra',
     'GPT 6.1 Terra',
     'DeepSeek V4.1 Flash',
     'Qwen 3.8 Max',

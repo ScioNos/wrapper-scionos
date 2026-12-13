@@ -38,12 +38,12 @@ function launchDependencies(modelResult, overrides = {}) {
 test('OpenCode launches through a local OpenAI-compatible proxy and passes the selected model', async () => {
   const fixture = launchDependencies({
     valid: true,
-    models: ['gpt-6-astra', 'gpt-5.6-sol', 'glm-5.3'],
+    models: ['gpt-6.3-astra', 'gpt-5.6-sol', 'glm-5.3'],
     modelMetadata: [],
   });
   const exitCode = await launchOpenCodeForService({
     service: 'llm',
-    model: 'gpt-6-astra',
+    model: 'gpt-6.3-astra',
     token: TOKEN,
     noPrompt: true,
     passthrough: ['run', 'hello'],
@@ -54,12 +54,12 @@ test('OpenCode launches through a local OpenAI-compatible proxy and passes the s
   assert.deepEqual(fixture.calls.launches[0].openCodeArgs, ['run', 'hello']);
   assert.equal(fixture.calls.proxies[0].upstreamAuth, 'openai');
   assert.deepEqual(fixture.calls.proxies[0].allowedModels, [
-    'gpt-6-astra',
+    'gpt-6.3-astra',
     'gpt-5.6-sol',
     'glm-5.3',
   ]);
   const childConfig = JSON.parse(fixture.calls.launches[0].env.OPENCODE_CONFIG_CONTENT);
-  assert.equal(childConfig.model, 'scionos/gpt-6-astra');
+  assert.equal(childConfig.model, 'scionos/gpt-6.3-astra');
   assert.equal(childConfig.provider.scionos.options.baseURL, 'http://127.0.0.1:45678/v1');
   assert.equal(fixture.calls.stops.length, 1);
 });
@@ -67,7 +67,7 @@ test('OpenCode launches through a local OpenAI-compatible proxy and passes the s
 test('OpenCode strategy selection narrows the child catalog', async () => {
   const fixture = launchDependencies({
     valid: true,
-    models: ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6-luna', 'glm-5.3'],
+    models: ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6-luna', 'glm-5.3'],
     modelMetadata: [],
   });
   await launchOpenCodeForService({
@@ -79,7 +79,7 @@ test('OpenCode strategy selection narrows the child catalog', async () => {
     updateProcessExitCode: false,
   }, fixture.dependencies);
 
-  assert.equal(fixture.calls.proxies[0].allowedModels.includes('gpt-6.2-astra'), true);
+  assert.equal(fixture.calls.proxies[0].allowedModels.includes('gpt-6.3-astra'), true);
   assert.equal(fixture.calls.proxies[0].allowedModels.includes('glm-5.3'), false);
   const childConfig = JSON.parse(fixture.calls.launches[0].env.OPENCODE_CONFIG_CONTENT);
   assert.equal(childConfig.model, 'scionos/gpt-6.2-sol');
@@ -119,14 +119,14 @@ test('OpenCode cleanup failures retain the original client failure', async () =>
 test('OpenCode model selection never substitutes an unavailable explicit model', async () => {
   const service = requireServiceConfig('llm');
   assert.equal(await resolveOpenCodeLaunchModel({
-    requestedModel: 'gpt-6-astra',
-    availableModels: ['gpt-6-astra', 'gpt-5.6-sol'],
+    requestedModel: 'gpt-6.3-astra',
+    availableModels: ['gpt-6.3-astra', 'gpt-5.6-sol'],
     service,
-  }), 'gpt-6-astra');
+  }), 'gpt-6.3-astra');
   await assert.rejects(
     resolveOpenCodeLaunchModel({
       requestedModel: 'gemini-3.7-flash',
-      availableModels: ['gpt-6-astra'],
+      availableModels: ['gpt-6.3-astra'],
       service,
     }),
     /not available/,
@@ -142,7 +142,7 @@ test('OpenCode no-prompt requires gpt-5.6-sol and interactive launch selects a f
   }), /gpt-5\.6-sol.*not available/);
 
   const families = availableOpenCodeModelFamilies('llm', [
-    'gpt-6-astra', 'gpt-5.6-sol', 'deepseek-v4.1-flash', 'glm-5.3',
+    'gpt-6.3-astra', 'gpt-5.6-sol', 'deepseek-v4.1-flash', 'glm-5.3',
   ]);
   let modelChoices;
   const family = await resolveOpenCodeLaunchFamily({

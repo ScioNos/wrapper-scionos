@@ -81,6 +81,9 @@ test('strategies command covers missing, invalid, and unavailable token/model pa
   } finally {
     console.log = originalLog;
   }
+  assert.equal(fallbackOutput[0].ok, false);
+  assert.equal(process.exitCode, 1);
+  process.exitCode = undefined;
   assert.equal(fallbackOutput[0].data.tokenSource, 'option');
   assert.equal(fallbackOutput[0].data.validation.valid, false);
   assert.deepEqual(

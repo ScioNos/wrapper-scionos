@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { MAIN_MENU_ITEMS } from '../src/cli/menu.js';
+import { translate } from '../src/cli/i18n.js';
+import { isServicePaused } from '../src/routerlab/services.js';
 import { findWindowsExecutable } from '../src/platform/detect.js';
 import { spawnTestProcess, waitForTestChild, withCleanup } from './support/lifecycle.mjs';
 import { terminateChildTree } from '../src/platform/process.js';
@@ -71,30 +73,41 @@ const result = await withCleanup(() => new Promise((resolve, reject) => {
   timeout = setTimeout(() => reject(new Error(`Entry-mode smoke timed out.\nstdout:\n${stdout}\nstderr:\n${stderr}`)), 60000);
 }), [() => clearTimeout(timeout), () => terminateChildTree(child), () => waitForTestChild(child)]);
 
-assert.equal(answered, true, `Interactive menu did not open.\nstdout:\n${stdout}\nstderr:\n${stderr}`);
 assert.equal(result.signal, null, `CLI was terminated by ${result.signal}.\nstderr:\n${stderr}`);
-assert.equal(result.code, 0, `CLI exited with ${result.code}.\nstdout:\n${stdout}\nstderr:\n${stderr}`);
-assert.match(stdout, new RegExp(menuPrompt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-if (args.includes('llm')) {
-  if (String(requestedLanguage).toLowerCase().startsWith('fr')) {
-    assert.match(stdout, /Service actif : RouterLab LLM/);
-    assert.match(stderr, /Service LLM actif — les modèles disponibles peuvent varier/);
-  } else if (String(requestedLanguage).toLowerCase().startsWith('de')) {
-    assert.match(stdout, /Aktiver Dienst: RouterLab LLM/);
-    assert.match(stderr, /LLM-Dienst aktiv — verfügbare Modelle können variieren/);
-  } else {
-    assert.match(stdout, /Active service: RouterLab LLM/);
-    assert.match(stderr, /Active LLM service — available models may vary/);
-  }
+const label = displayLabel ?? `${requestedCommand} ${args.join(' ')}`.trim();
+if (args.includes('llm') && isServicePaused('llm')) {
+  assert.equal(answered, false, 'A paused service must not open the menu.');
+  assert.equal(result.code, 2, stderr);
+  assert.ok(stderr.includes(translate(requestedLanguage, 'servicePaused', { service: 'llm' })), stderr);
+  console.log(label + ': pause message OK');
 } else {
-  if (String(requestedLanguage).toLowerCase().startsWith('fr')) {
-    assert.match(stdout, /Service actif : RouterLab(?! LLM)/);
-  } else if (String(requestedLanguage).toLowerCase().startsWith('de')) {
-    assert.match(stdout, /Aktiver Dienst: RouterLab(?! LLM)/);
-  } else {
-    assert.match(stdout, /Active service: RouterLab(?! LLM)/);
-  }
-  assert.doesNotMatch(stderr, /LIMITED AVAILABILITY/);
+  checkMenu();
+  console.log(label + ': interactive menu OK');
 }
 
-console.log((displayLabel ?? `${requestedCommand} ${args.join(' ')}`.trim()) + ': interactive menu OK');
+function checkMenu() {
+  assert.equal(answered, true, `Interactive menu did not open.\nstdout:\n${stdout}\nstderr:\n${stderr}`);
+  assert.equal(result.code, 0, `CLI exited with ${result.code}.\nstdout:\n${stdout}\nstderr:\n${stderr}`);
+  assert.match(stdout, new RegExp(menuPrompt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  if (args.includes('llm')) {
+    if (String(requestedLanguage).toLowerCase().startsWith('fr')) {
+      assert.match(stdout, /Service actif : RouterLab LLM/);
+      assert.match(stderr, /Service LLM actif — les modèles disponibles peuvent varier/);
+    } else if (String(requestedLanguage).toLowerCase().startsWith('de')) {
+      assert.match(stdout, /Aktiver Dienst: RouterLab LLM/);
+      assert.match(stderr, /LLM-Dienst aktiv — verfügbare Modelle können variieren/);
+    } else {
+      assert.match(stdout, /Active service: RouterLab LLM/);
+      assert.match(stderr, /Active LLM service — available models may vary/);
+    }
+  } else {
+    if (String(requestedLanguage).toLowerCase().startsWith('fr')) {
+      assert.match(stdout, /Service actif : RouterLab(?! LLM)/);
+    } else if (String(requestedLanguage).toLowerCase().startsWith('de')) {
+      assert.match(stdout, /Aktiver Dienst: RouterLab(?! LLM)/);
+    } else {
+      assert.match(stdout, /Active service: RouterLab(?! LLM)/);
+    }
+    assert.doesNotMatch(stderr, /LIMITED AVAILABILITY/);
+  }
+}

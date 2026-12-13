@@ -1,4 +1,4 @@
-# Technical reference — wrapper-scioNos 8.1.2
+# Technical reference — wrapper-scioNos 8.1.3
 
 
 [Back to the getting-started README](../README.md)
@@ -30,17 +30,17 @@ The service is selected once, before the menu opens, and remains fixed for the s
 
 ## Other installation methods
 
-Install the 8.1.2 package globally, then open its console:
+Install the 8.1.3 package globally, then open its console:
 
 ```bash
-npm install -g wrapper-scionos@8.1.2
+npm install -g wrapper-scionos@8.1.3
 wrapper-scionos --service routerlab --lang en
 ```
 
-To use the GitHub archive, download [wrapper-scionos-8.1.2.tgz](https://github.com/ScioNos/wrapper-scionos/releases/download/v8.1.2/wrapper-scionos-8.1.2.tgz), open a terminal in its directory, and run:
+To use the GitHub archive, download [wrapper-scionos-8.1.3.tgz](https://github.com/ScioNos/wrapper-scionos/releases/download/v8.1.3/wrapper-scionos-8.1.3.tgz), open a terminal in its directory, and run:
 
 ```bash
-npx --prefix . --yes --package ./wrapper-scionos-8.1.2.tgz wrapper-scionos --service routerlab --lang en
+npx --prefix . --yes --package ./wrapper-scionos-8.1.3.tgz wrapper-scionos --service routerlab --lang en
 ```
 
 To run from source, use `npm ci` and `npm start` from the repository root. The installed commands `wrapper-scionos` and `scionos` are equivalent.
@@ -117,28 +117,31 @@ wrapper-scionos --lang de
 
 ## Main commands
 
+> The `llm` service is temporarily paused. Use `--service routerlab` with a RouterLab key. You can still check or remove your stored LLM key with `auth status --service llm` or `auth logout --service llm`. The LLM catalogues below are for reference while the service is paused.
+
 ```bash
 # Clients
+wrapper-scionos codex --help --lang en
 wrapper-scionos claude-code --service routerlab --strategy aws
-wrapper-scionos claude-code --service llm --strategy divers
-wrapper-scionos claude-desktop apply-proxy --service llm --yes
-wrapper-scionos claude-desktop proxy --service llm
-wrapper-scionos codex launch --service llm
-wrapper-scionos opencode --service llm --model gpt-6-astra -- run "Summarize this repository"
+wrapper-scionos claude-code --service routerlab --strategy open-source
+wrapper-scionos claude-desktop apply-proxy --service routerlab --yes
+wrapper-scionos claude-desktop proxy --service routerlab
+wrapper-scionos codex launch --service routerlab
+wrapper-scionos opencode --service routerlab --model gpt-6.3-astra -- run "Summarize this repository"
 
 # Authentication and diagnostics
 wrapper-scionos auth login --service routerlab
 wrapper-scionos auth status --service llm
 wrapper-scionos auth logout --service routerlab
-wrapper-scionos doctor --service llm
+wrapper-scionos doctor --service routerlab
 wrapper-scionos strategies --service routerlab
 ```
 
 Run `wrapper-scionos --help` for the authoritative command and option reference. Global options work before or after a command:
 
 ```bash
-wrapper-scionos --service llm doctor
-wrapper-scionos doctor --service llm
+wrapper-scionos --service routerlab doctor
+wrapper-scionos doctor --service routerlab
 ```
 
 Arguments after `--` are passed to the native client for launch commands (`claude-code`, `codex launch`, and `opencode`). Other commands reject passthrough arguments. The wrapper stops parsing at the boundary for commands that support it. Invalid commands or options return code `2`; runtime failures return `1`; interrupted prompts return `130`.
@@ -167,16 +170,16 @@ The wrapper uses the intersection of the service allowlist and the verified `GET
 | Strategy | Fable | Haiku | Sonnet | Opus |
 | --- | --- | --- | --- | --- |
 | `claude` | `claude-fable-5` | `claude-haiku-4-5` | `claude-sonnet-5` | `claude-opus-5` |
-| `claude-gpt` | `gpt-6-astra` | `gpt-5.6-luna` | `gpt-5.6-terra` | `gpt-5.6-sol` |
+| `claude-gpt` | `gpt-6.3-astra` | `gpt-5.6-luna` | `gpt-5.6-terra` | `gpt-5.6-sol` |
 | `divers` | `deepseek-v4.1-flash` | `gemini-3.8-flash` | `glm-5.3` | `glm-5.3-flash` |
 
 The `llm` sub-agent picker supports `claude-haiku-4-5`, `glm-5.3-flash`, `deepseek-v4.1-flash` and `gpt-5.6-luna` when discovered and authorized.
 
-For `routerlab`, Claude Code offers Claude Native, AWS Claude, OpenAI GPT, Open Source and Trial strategies. Claude Native uses `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5`, with Haiku 5.5 as its default subagent. This strategy requires Claude Code `>=2.1.293`; CI validates with `2.1.296`. OpenAI GPT uses `gpt-6.2-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `gpt-6-luna` for Haiku and the default subagent. Open Source includes `deepseek-v4.1-flash-1017`, `glm-5.3`, `glm-5.3-flash` and `kimi-k3.1-pro`. It uses DeepSeek for Fable, GLM Flash for Haiku and the default subagent, GLM for Sonnet, and Kimi K3.1 Pro for Opus. Trial includes `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial` and `MiniMax-M3-trial`; Claude Code fixes its subagent to `deepseek-v4.1-flash-trial`.
+For `routerlab`, Claude Code offers Claude Native, AWS Claude, OpenAI GPT, Open Source and Trial strategies. Claude Native uses `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5`, with Haiku 5.5 as its default subagent. This strategy requires Claude Code `>=2.1.293`; CI validates with `2.1.296`. OpenAI GPT uses `gpt-6.3-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `gpt-6-luna` for Haiku and the default subagent. Open Source includes `deepseek-v4.1-flash-1017`, `glm-5.3`, `glm-5.3-flash` and `kimi-k3.1-pro`. It uses DeepSeek for Fable, GLM Flash for Haiku and the default subagent, GLM for Sonnet, and Kimi K3.1 Pro for Opus. Trial includes `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial` and `MiniMax-M3-trial`; Claude Code fixes its subagent to `deepseek-v4.1-flash-trial`.
 
 AWS Claude uses `aws-claude-opus-5-5`, `aws-claude-sonnet-5-5` and `aws-claude-haiku-5-5`. Its default subagent is AWS Haiku 5.5. This strategy requires Claude Code `>=2.1.284`.
 
-On standard RouterLab, the **Special** Claude Code strategy uses `gpt-6.2-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `deepseek-v4.1-flash-1017` for Haiku and the default subagent. To launch it directly, run `wrapper-scionos claude --strategy special`.
+On standard RouterLab, the **Special** Claude Code strategy uses `gpt-6.3-astra` for Fable, `gpt-6.2-sol` for Opus, `gpt-6.1-terra` for Sonnet, and `deepseek-v4.1-flash-1017` for Haiku and the default subagent. To launch it directly, run `wrapper-scionos claude --strategy special`.
 
 ### Codex CLI
 
@@ -184,7 +187,6 @@ Codex is launched directly against the selected RouterLab Responses endpoint:
 
 ```bash
 wrapper-scionos codex launch --service routerlab
-wrapper-scionos codex launch --service llm
 ```
 
 On `routerlab`, interactive launch first selects **OpenAI GPT-6**, **Open Source**, or **Trial**, then opens Codex with that family's temporary verified catalogue. The native `/model` selector changes models within the selected family. Preferred family defaults are `gpt-6.2-sol`, `deepseek-v4.1-flash-1017`, and `deepseek-v4.1-flash-trial`; if a family’s preferred model is unavailable, interactive mode requires an explicit choice from its available models, even when only one remains. Non-interactive mode fails with instructions to provide `--model <id>`. An explicit unavailable model always fails.
@@ -193,17 +195,17 @@ Without a selected family, the RouterLab launch default is **`gpt-6.2-sol`**. Th
 
 | Service | Allowlist |
 | --- | --- |
-| `routerlab` | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, `deepseek-v4.1-flash-1017`, `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`, `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial`, `MiniMax-M3-trial` |
-| `llm` | `gpt-5.6-sol`, `gpt-6-astra`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gemini-3.8-flash`, `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash` |
+| `routerlab` | `gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, `deepseek-v4.1-flash-1017`, `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`, `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial`, `MiniMax-M3-trial` |
+| `llm` | `gpt-5.6-sol`, `gpt-6.3-astra`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gemini-3.8-flash`, `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash` |
 
 The catalogue is written to a temporary startup file, contains no credentials, and is deleted after the child process exits. The removed `--direct`, `--proxy` and `--transport` options are no longer supported because direct access is now the only Codex transport.
 
 ### OpenCode CLI
 
 ```bash
-wrapper-scionos opencode --service llm
-wrapper-scionos opencode --service llm --strategy divers --model glm-5.3
-wrapper-scionos opencode --service llm --model gpt-6-astra -- run "Summarize this repository"
+wrapper-scionos opencode --service routerlab
+wrapper-scionos opencode --service routerlab --strategy open-source --model glm-5.3
+wrapper-scionos opencode --service routerlab --model gpt-6.3-astra -- run "Summarize this repository"
 wrapper-scionos opencode --service routerlab --strategy trial --model deepseek-v4.1-flash-trial
 ```
 
@@ -294,7 +296,7 @@ The real-client smoke tests use loopback-only fake services and do not contact R
 
 ```bash
 npm pack
-npx --prefix . --yes --package ./wrapper-scionos-8.1.2.tgz wrapper-scionos
+npx --prefix . --yes --package ./wrapper-scionos-8.1.3.tgz wrapper-scionos
 ```
 
 ## License

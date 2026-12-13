@@ -53,12 +53,12 @@ Le wrapper fonctionne sous Windows, macOS et Linux. Codex App nécessite Windows
 Ouvrez un terminal sur votre ordinateur et lancez :
 
 ```bash
-npx wrapper-scionos@8.1.2 --service routerlab --lang fr
+npx wrapper-scionos@8.1.3 --service routerlab --lang fr
 ```
 
-Acceptez l’installation du paquet si npm vous la propose. Cette commande lance la version **8.1.2** sans installation globale.
+Acceptez l’installation du paquet si npm vous la propose. Cette commande lance la version **8.1.3** sans installation globale.
 
-La stratégie **Special** de Claude Code sur RouterLab standard combine GPT 6.2 Astra, GPT 6.2 Sol, GPT 6.1 Terra et DeepSeek V4.1 Flash. Lancez `npx wrapper-scionos@8.1.2 claude --service routerlab --strategy special --lang fr`. [Référence du routage des modèles](./docs/reference.fr.md#routage-des-modèles).
+La stratégie **Special** de Claude Code sur RouterLab standard combine GPT 6.3 Astra, GPT 6.2 Sol, GPT 6.1 Terra et DeepSeek V4.1 Flash. Lancez `npx wrapper-scionos@8.1.3 claude --service routerlab --strategy special --lang fr`. [Référence du routage des modèles](./docs/reference.fr.md#routage-des-modèles).
 
 ### 2. Connectez votre compte RouterLab
 
@@ -106,7 +106,7 @@ L’accès et la consommation RouterLab sont distincts de vos abonnements auprè
 <details>
 <summary>J’ai déjà un accès au service <code>llm</code>. Quelle commande utiliser ?</summary>
 
-Lancez `npx wrapper-scionos@8.1.2 --service llm --lang fr` avec la clé API de ce service. `routerlab` et `llm` ont des clés et des catalogues distincts ; choisissez votre service au démarrage du wrapper. [Référence des services](./docs/reference.fr.md#services-et-authentification).
+Le service `llm` est temporairement en pause. Utilisez `--service routerlab` avec une clé RouterLab. Vous pouvez toujours vérifier ou supprimer la clé LLM enregistrée avec `auth status --service llm` ou `auth logout --service llm`. [Référence des services](./docs/reference.fr.md#services-et-authentification).
 
 </details>
 
@@ -128,7 +128,7 @@ Utilisez l’écran **Applications desktop** de la console. Arrêter le proxy Cl
 
 - [Référence technique](./docs/reference.fr.md) : prérequis exacts, autres installations, navigation, commandes, authentification, routage et sécurité.
 - [Guide de configuration RouterLab](https://routerlab.ch/fr/scionos-wrapper) : explications et guides par outil.
-- [Version 8.1.2](https://github.com/ScioNos/wrapper-scionos/releases/tag/v8.1.2) · [Journal des changements](./CHANGELOG.md) · [Bilan de la 8.0.0](./docs/release-8.0.0-validation.md).
+- [Version 8.1.3](https://github.com/ScioNos/wrapper-scionos/releases/tag/v8.1.3) · [Journal des changements](./CHANGELOG.md) · [Bilan de la 8.0.0](./docs/release-8.0.0-validation.md).
 - [Architecture](./docs/architecture-notes.md) · [Signaler un problème](https://github.com/ScioNos/wrapper-scionos/issues).
 
 MIT © ScioNos

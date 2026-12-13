@@ -3,10 +3,13 @@ import { getSecureStorageBackend, getStoredTokenStatus } from '../../security/to
 import { requireServiceConfig, resolveServiceBaseUrlWithSource, resolveServiceEnvToken } from '../../routerlab/services.js';
 import { print } from './output.js';
 
-export async function handleDoctor(options) {
+export async function handleDoctor(options, {
+  getStoredTokenStatusFn = getStoredTokenStatus,
+  resolveServiceEnvTokenFn = resolveServiceEnvToken,
+} = {}) {
   const service = requireServiceConfig(options.service);
-  const storedTokenStatus = getStoredTokenStatus(service.value);
-  const envToken = resolveServiceEnvToken(service.value, process.env);
+  const storedTokenStatus = getStoredTokenStatusFn(service.value);
+  const envToken = resolveServiceEnvTokenFn(service.value, process.env);
   const baseUrl = resolveServiceBaseUrlWithSource(service.value, process.env);
   const report = {
     os: detectOS(),
@@ -27,5 +30,7 @@ export async function handleDoctor(options) {
     },
     baseUrl,
   };
-  print(report, options);
+  const failed = !report.token.present || report.token.migrationRequired;
+  print(report, { ...options, ok: !failed });
+  if (failed) process.exitCode = 1;
 }

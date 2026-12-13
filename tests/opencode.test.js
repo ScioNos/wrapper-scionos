@@ -26,7 +26,7 @@ test('OpenCode authorized models follow the service strategy catalog', () => {
     'aws-claude-haiku-5-5',
     'aws-claude-sonnet-5-5',
     'aws-claude-opus-5-5',
-    'gpt-6.2-astra',
+    'gpt-6.3-astra',
     'gpt-6.2-sol',
     'gpt-6.1-terra',
     'gpt-6-luna',
@@ -45,7 +45,7 @@ test('OpenCode authorized models follow the service strategy catalog', () => {
     'claude-haiku-4-5',
     'claude-opus-5',
     'claude-sonnet-5',
-    'gpt-6-astra',
+    'gpt-6.3-astra',
     'gpt-5.6-luna',
     'gpt-5.6-terra',
     'gpt-5.6-sol',
@@ -54,12 +54,12 @@ test('OpenCode authorized models follow the service strategy catalog', () => {
     'glm-5.3',
     'glm-5.3-flash',
   ]);
-  assert.deepEqual(getOpenCodeModelFamilies('llm', ['gpt-6-astra', 'glm-5.3']), [
+  assert.deepEqual(getOpenCodeModelFamilies('llm', ['gpt-6.3-astra', 'glm-5.3']), [
     {
       value: 'claude-gpt',
       name: 'OpenAI GPT',
-      description: 'Fable => GPT 6 Astra, Haiku => GPT 5.6 Luna, Sonnet => GPT 5.6 Terra, Opus => GPT 5.6 Sol. Select a subagent model at launch.',
-      models: [{ model: 'gpt-6-astra', role: 'fable' }],
+      description: 'Fable => GPT 6.3 Astra, Haiku => GPT 5.6 Luna, Sonnet => GPT 5.6 Terra, Opus => GPT 5.6 Sol. Select a subagent model at launch.',
+      models: [{ model: 'gpt-6.3-astra', role: 'fable' }],
     },
     {
       value: 'divers',
@@ -80,16 +80,16 @@ test('OpenCode authorized models follow the service strategy catalog', () => {
 test('OpenCode config uses the OpenAI-compatible local provider without a RouterLab secret', () => {
   const config = JSON.parse(buildOpenCodeConfigContent({
     baseUrl: 'http://127.0.0.1:45678',
-    model: 'gpt-6-astra',
-    models: ['gpt-6-astra', 'gpt-5.6-sol'],
+    model: 'gpt-6.3-astra',
+    models: ['gpt-6.3-astra', 'gpt-5.6-sol'],
   }));
 
-  assert.equal(config.model, 'scionos/gpt-6-astra');
+  assert.equal(config.model, 'scionos/gpt-6.3-astra');
   assert.deepEqual(config.enabled_providers, ['scionos']);
   assert.equal(config.provider.scionos.npm, '@ai-sdk/openai-compatible');
   assert.equal(config.provider.scionos.options.baseURL, 'http://127.0.0.1:45678/v1');
   assert.equal(config.provider.scionos.options.apiKey, '{env:WRAPPER_SCIONOS_OPENCODE_GATEWAY_TOKEN}');
-  assert.deepEqual(Object.keys(config.provider.scionos.models), ['gpt-6-astra', 'gpt-5.6-sol']);
+  assert.deepEqual(Object.keys(config.provider.scionos.models), ['gpt-6.3-astra', 'gpt-5.6-sol']);
   assert.doesNotMatch(JSON.stringify(config), /routerlab-token|real-routerlab-token/);
   assert.equal(appendOpenCodeApiPath('https://llm-api.routerlab.ch/v1'), 'https://llm-api.routerlab.ch/v1');
 });
@@ -106,8 +106,8 @@ test('OpenCode child environment strips RouterLab credentials and keeps native v
     },
     proxyBaseUrl: 'http://127.0.0.1:45678',
     gatewayToken: 'local-gateway-token',
-    model: 'gpt-6-astra',
-    models: ['gpt-6-astra'],
+    model: 'gpt-6.3-astra',
+    models: ['gpt-6.3-astra'],
   });
 
   assert.equal(environment.PATH, 'native-path');

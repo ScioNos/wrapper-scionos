@@ -652,7 +652,7 @@ test('OpenCode OpenAI-compatible requests enforce the model allowlist and strip 
     targetBaseUrl: `http://127.0.0.1:${upstream.address().port}`,
     routerlabToken: 'real-routerlab-token',
     upstreamAuth: 'openai',
-    allowedModels: ['gpt-6-astra', 'gpt-5.6-sol'],
+    allowedModels: ['gpt-6.3-astra', 'gpt-5.6-sol'],
   });
   const headers = {
     authorization: `Bearer ${proxy.gatewayToken}`,
@@ -663,7 +663,7 @@ test('OpenCode OpenAI-compatible requests enforce the model allowlist and strip 
     const allowed = await fetch(`${proxy.baseUrl}/v1/chat/completions`, {
       method: 'POST',
       headers,
-      body: JSON.stringify({ model: 'scionos/gpt-6-astra', messages: [], stream: false }),
+      body: JSON.stringify({ model: 'scionos/gpt-6.3-astra', messages: [], stream: false }),
     });
     assert.equal(allowed.status, 200);
 
@@ -686,7 +686,7 @@ test('OpenCode OpenAI-compatible requests enforce the model allowlist and strip 
     assert.equal(captured.length, 1);
     assert.equal(captured[0].url, '/v1/chat/completions');
     assert.equal(captured[0].authorization, 'Bearer real-routerlab-token');
-    assert.equal(captured[0].body.model, 'gpt-6-astra');
+    assert.equal(captured[0].body.model, 'gpt-6.3-astra');
   } finally {
     await stopLongRunningLlmProxy(proxy, { graceMs: 0 });
     await new Promise((resolve) => upstream.close(resolve));

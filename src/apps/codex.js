@@ -42,7 +42,7 @@ export const CODEX_ALLOWED_MODELS = {
   routerlab: CODEX_ROUTERLAB_MODEL_GROUPS.flatMap(({ models }) => models),
   llm: [
     'gpt-5.6-sol',
-    'gpt-6-astra',
+    'gpt-6.3-astra',
     'gpt-5.6-terra',
     'gpt-5.6-luna',
     'gemini-3.8-flash',
@@ -74,9 +74,9 @@ const FALLBACK_REASONING_LEVELS = [
 ];
 
 const CODEX_MODEL_METADATA = {
-  'gpt-6-astra': {
-    displayName: 'GPT 6 Astra',
-    description: 'GPT 6 Astra',
+  'gpt-6.3-astra': {
+    displayName: 'GPT 6.3 Astra',
+    description: 'GPT 6.3 Astra',
   },
   'deepseek-v4.1-flash': {
     displayName: 'DeepSeek V4.1 Flash',

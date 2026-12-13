@@ -50,8 +50,11 @@ export async function handleAuth(action, options, {
       print({ dryRun: true, service: service.value, wouldDelete: status.stored, backend: status.backend }, options);
       return;
     }
+    const wasStored = getStoredTokenStatusFn(service.value).stored;
     const deleted = deleteStoredTokenFn(service.value);
-    print({ deleted, service: service.value, legacyEntriesIncluded: deleted }, options);
+    const failed = wasStored && !deleted;
+    print({ deleted, service: service.value, legacyEntriesIncluded: deleted }, { ...options, ok: !failed });
+    if (failed) process.exitCode = 1;
     return;
   }
   if (action === 'test') {
@@ -60,7 +63,8 @@ export async function handleAuth(action, options, {
       serviceValue: service.value,
       baseUrl: resolveServiceBaseUrl(service.value, process.env),
     });
-    print({ tokenSource: resolved.source, ...result }, options);
+    print({ tokenSource: resolved.source, ...result }, { ...options, ok: result.valid !== false });
+    if (result.valid === false) process.exitCode = 1;
     return;
   }
   const status = getStoredTokenStatusFn(service.value);

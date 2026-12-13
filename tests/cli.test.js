@@ -442,3 +442,77 @@ test('implicit launch rejects command and option typos', async () => {
   await assert.rejects(() => main(['doctro']), /Unexpected argument for claude-code: doctro/);
   await assert.rejects(() => main(['--servcie', 'llm']), /Unknown option\(s\): --servcie/);
 });
+
+test('help text is localized in English, French and German', async () => {
+  const { translateHelp } = await import('../src/cli/i18n.js');
+  const en = translateHelp('en');
+  const fr = translateHelp('fr');
+  const de = translateHelp('de');
+  assert.equal(en.commandsTitle, 'Commands:');
+  assert.equal(fr.commandsTitle, 'Commandes :');
+  assert.equal(de.commandsTitle, 'Befehle:');
+  for (const texts of [en, fr, de]) {
+    assert.deepEqual(Object.keys(texts.commands).sort(), Object.keys(en.commands).sort());
+    assert.deepEqual(Object.keys(texts.options).sort(), Object.keys(en.options).sort());
+    assert.equal(texts.notes.length, en.notes.length);
+  }
+  assert.equal(translateHelp('xx').commandsTitle, 'Commands:');
+});
+
+test('command suggestions catch common typos only', async () => {
+  const { suggestCommand } = await import('../src/cli/main.js');
+  assert.equal(suggestCommand('opencod'), 'opencode');
+  assert.equal(suggestCommand('claud-code'), 'claude-code');
+  assert.equal(suggestCommand('docteur'), 'doctor');
+  assert.equal(suggestCommand('xyzzy'), null);
+  assert.equal(suggestCommand('--bogus'), null);
+});
+
+test('usage errors are localized with a suggestion', async () => {
+  await assert.rejects(
+    main(['opencod', '--lang', 'fr']),
+    /Vouliez-vous dire « opencode » \?/,
+  );
+  await assert.rejects(
+    main(['doctor', '--bogus', '--lang', 'de']),
+    /Unerwartetes Argument für doctor/,
+  );
+});
+
+test('paused llm service rejects launches and diagnostics with localized usage errors', async () => {
+  await assert.rejects(
+    main(['opencode', '--service', 'llm', '--lang', 'fr']),
+    /temporairement en pause/,
+  );
+  await assert.rejects(
+    main(['--service', 'llm', '--lang', 'en']),
+    /temporarily paused/,
+  );
+  for (const args of [['--service', 'llm', 'doctor'], ['doctor', '--service', 'llm']]) {
+    await assert.rejects(main([...args, '--lang', 'de', '--json']), {
+      exitCode: 2, code: 'invalid_usage', message: /vorübergehend pausiert.*--service routerlab/,
+    });
+  }
+});
+
+test('paused llm service still permits auth status and logout previews', async (t) => {
+  const log = t.mock.method(console, 'log', () => {});
+  await main(['auth', 'status', '--service', 'llm', '--json']);
+  await main(['--service', 'llm', 'auth', 'logout', '--dry-run', '--json']);
+  const reports = log.mock.calls.map(call => JSON.parse(call.arguments[0]));
+  assert.deepEqual(reports.map(r => [r.ok, r.command, r.data.service]), [
+    [true, 'auth:status', 'llm'],
+    [true, 'auth:logout', 'llm'],
+  ]);
+  assert.equal(reports[1].data.dryRun, true);
+});
+
+test('command help stays localized and accessible when llm is paused', async (t) => {
+  const log = t.mock.method(console, 'log', () => {});
+  await main(['codex', '--help', '--lang', 'fr', '--service', 'llm', '--json']);
+  const { data: { help } } = JSON.parse(log.mock.calls[0].arguments[0]);
+  assert.match(help, /Commandes :/);
+  assert.match(help, /wrapper-scionos codex launch/);
+  assert.doesNotMatch(help, /wrapper-scionos opencode/);
+  assert.match(help, /temporairement en pause.*--service routerlab/);
+});

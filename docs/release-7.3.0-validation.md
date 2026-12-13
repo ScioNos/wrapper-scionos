@@ -64,7 +64,7 @@ Les seuils de couverture et les assertions de sécurité passent dans les 18 con
 | Codex | 0.144.1 | Catalogue temporaire, model/list, modèle exact, Responses SSE et auth directe fictive | Windows/macOS/Linux | Réussi simulé, CI |
 | Codex | 0.157.0 | Mêmes contrôles | Windows | Réussi simulé |
 | Codex | Versions précédentes | Minimum 0.144.1 ; versions plus anciennes refusées | Toutes | Politique unitaire |
-| OpenCode | 1.18.30 | `/v1/chat/completions`, auth locale/amont, modèle gpt-6-astra, SSE, appel read et retour outil | Windows/macOS/Linux | Réussi simulé, CI |
+| OpenCode | 1.18.30 | `/v1/chat/completions`, auth locale/amont, modèle Astra, SSE, appel read et retour outil | Windows/macOS/Linux | Réussi simulé, CI |
 | OpenCode | 2.0.27 | Mêmes contrôles avec serveur natif privé `--standalone` | Windows/macOS/Linux | Réussi simulé, CI |
 | OpenCode | 2.0.27 | Service partagé persistant avec configuration proxy temporaire | Windows | Incompatible avec l’intégration par lancement ; échec reproduit avant toute inférence |
 | OpenCode | <1.18.30 ou version non analysable | Diagnostic de version et refus du lancement | Toutes | Politique unitaire ; aucune compatibilité ancienne annoncée |

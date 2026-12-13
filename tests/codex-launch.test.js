@@ -91,7 +91,7 @@ test('Codex launch is direct, native, and forwards the original RouterLab token'
 test('Codex interactive menu launches native model selection without wrapper prompts', async () => {
   const fixture = launchDependencies({
     valid: true,
-    models: ['gpt-6-astra', 'gpt-5.6-sol', 'glm-5.3'],
+    models: ['gpt-6.3-astra', 'gpt-5.6-sol', 'glm-5.3'],
     modelMetadata: [],
   });
 

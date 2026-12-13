@@ -127,7 +127,7 @@ wrapper-scionos claude-code --service llm --strategy divers
 wrapper-scionos claude-desktop apply-proxy --service llm --yes
 wrapper-scionos claude-desktop proxy --service llm
 wrapper-scionos codex launch --service llm
-wrapper-scionos opencode --service llm --model gpt-6-astra -- run "Résume ce dépôt"
+wrapper-scionos opencode --service llm --model gpt-6.3-astra -- run "Résume ce dépôt"
 
 # Authentification et diagnostic
 wrapper-scionos auth login --service routerlab
@@ -170,7 +170,7 @@ Le wrapper utilise l’intersection entre la liste autorisée du service et la r
 | Stratégie | Fable | Haiku | Sonnet | Opus |
 | --- | --- | --- | --- | --- |
 | `claude` | `claude-fable-5` | `claude-haiku-4-5` | `claude-sonnet-5` | `claude-opus-5` |
-| `claude-gpt` | `gpt-6-astra` | `gpt-5.6-luna` | `gpt-5.6-terra` | `gpt-5.6-sol` |
+| `claude-gpt` | `gpt-6.3-astra` | `gpt-5.6-luna` | `gpt-5.6-terra` | `gpt-5.6-sol` |
 | `divers` | `deepseek-v4.1-flash` | `gemini-3.8-flash` | `glm-5.3` | `glm-5.3-flash` |
 
 Le sélecteur de sous-agent `llm` prend en charge `claude-haiku-4-5`, `glm-5.3-flash`, `deepseek-v4.1-flash` et `gpt-5.6-luna` lorsque ces modèles sont découverts et autorisés.
@@ -197,7 +197,7 @@ Sans famille sélectionnée, le défaut RouterLab est **`gpt-6.2-sol`**. Le serv
 | Service | Liste autorisée |
 | --- | --- |
 | `routerlab` | `gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`, `deepseek-v4.1-flash-1017`, `glm-5.3`, `glm-5.3-flash`, `kimi-k3.1-pro`, `deepseek-v4.1-flash-trial`, `glm-5.3-flash-trial`, `qwen3.8-flash-trial`, `gpt-6-luna-trial`, `MiniMax-M3-trial` |
-| `llm` | `gpt-5.6-sol`, `gpt-6-astra`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gemini-3.8-flash`, `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash` |
+| `llm` | `gpt-5.6-sol`, `gpt-6.3-astra`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gemini-3.8-flash`, `deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash` |
 
 Le catalogue est temporaire, ne contient aucun credential et est supprimé à la fin du processus enfant. Les options obsolètes `--direct`, `--proxy` et `--transport` ne sont plus prises en charge : l’accès direct est désormais le seul transport Codex.
 
@@ -206,7 +206,7 @@ Le catalogue est temporaire, ne contient aucun credential et est supprimé à la
 ```bash
 wrapper-scionos opencode --service llm
 wrapper-scionos opencode --service llm --strategy divers --model glm-5.3
-wrapper-scionos opencode --service llm --model gpt-6-astra -- run "Résume ce dépôt"
+wrapper-scionos opencode --service llm --model gpt-6.3-astra -- run "Résume ce dépôt"
 wrapper-scionos opencode --service routerlab --strategy trial --model deepseek-v4.1-flash-trial
 ```
 

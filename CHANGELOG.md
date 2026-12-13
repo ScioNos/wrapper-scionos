@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- Update RouterLab's OpenAI GPT family and Special strategy to `gpt-6.3-astra` (GPT 6.3 Astra) for Fable; GPT 6.2 Sol, GPT 6.1 Terra and GPT 6 Luna are unchanged. The `llm` service is unchanged.
+- Update RouterLab's OpenAI GPT family and Special strategy to `gpt-6.3-astra` (GPT 6.3 Astra) for Fable; GPT 6.2 Sol, GPT 6.1 Terra and GPT 6 Luna are unchanged. The `llm` service also uses `gpt-6.3-astra`.
 
 ## 8.1.2 - 2026-12-10
 
@@ -30,16 +30,16 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- Add the Special strategy for Claude Code on RouterLab, with GPT 6.2 Astra, GPT 6.2 Sol, GPT 6.1 Terra, and DeepSeek V4.1 Flash as Haiku and the default subagent.
+- Add the Special strategy for Claude Code on RouterLab, with Astra, GPT 6.2 Sol, GPT 6.1 Terra, and DeepSeek V4.1 Flash as Haiku and the default subagent.
 
 ### Migration
 
-- RouterLab scripts that select `gpt-6-astra`, `gpt-6.1-sol`, or `kimi-k3` explicitly can select `gpt-6.2-astra`, `gpt-6.2-sol`, or `kimi-k3.1-pro` instead. The Open Source family also drops the `hy4-preview`, `minimax-m3`, and `qwen3.8-max` routes.
+- RouterLab scripts that select `gpt-6.1-sol` or `kimi-k3` explicitly can select `gpt-6.2-sol` or `kimi-k3.1-pro` instead. The Open Source family also drops the `hy4-preview`, `minimax-m3`, and `qwen3.8-max` routes.
 
 ### Fixed
 
 - Use the canonical RouterLab AWS Haiku identifier, `aws-claude-haiku-5-5`, for Claude Code, Claude Desktop/Cowork, and OpenCode. Existing selections and managed Desktop profiles can still use the previous spelling during upgrade.
-- Update RouterLab's OpenAI GPT family to `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, and `gpt-6-luna`. Codex CLI/App and OpenCode use GPT 6.2 Sol as their RouterLab default.
+- Update RouterLab's OpenAI GPT family to Astra, `gpt-6.2-sol`, `gpt-6.1-terra`, and `gpt-6-luna`. Codex CLI/App and OpenCode use GPT 6.2 Sol as their RouterLab default.
 - Update RouterLab's Open Source family to DeepSeek V4.1 Flash, GLM 5.3, GLM 5.3 Flash, and Kimi K3.1 Pro. Claude Code uses GLM 5.3 Flash as the default subagent for this strategy.
 
 ## 8.0.0 - 2026-11-05
@@ -118,7 +118,7 @@ All notable changes to this project will be documented in this file.
 
 - Aligned RouterLab Codex with the shared OpenAI GPT and Trial catalogues: `gpt-6.1-sol` is the GPT and launch default, and `deepseek-v4.1-flash-trial` is the Trial family default.
 - Updated the RouterLab Trial strategy to DeepSeek V4.1 Flash Trial, GLM 5.3 Flash Trial, Qwen 3.8 Flash Trial, GPT 6 Luna Trial, and MiniMax M3 Trial. Its fixed subagent now uses `deepseek-v4.1-flash-trial`.
-- Updated RouterLab OpenAI GPT to `gpt-6-astra` (Fable), `gpt-6.1-sol` (Opus and Sonnet), and `gpt-6-luna` (Haiku and default subagent). RouterLab OpenCode uses `gpt-6.1-sol` as its default to match this shared catalogue.
+- Updated RouterLab OpenAI GPT to Astra (Fable), `gpt-6.1-sol` (Opus and Sonnet), and `gpt-6-luna` (Haiku and default subagent). RouterLab OpenCode uses `gpt-6.1-sol` as its default to match this shared catalogue.
 - Updated RouterLab AWS Claude to `aws-claude-opus-5-5` and `aws-claude-sonnet-5-5`, retaining `aws-claude-haiku-4-5` for Haiku and the default subagent. The AWS strategy requires Claude Code 2.1.284 or newer.
 - Updated RouterLab Claude Native to Sonnet 5.5 (`claude-sonnet-5-5`) and Haiku 5.5 (`claude-haiku-5-5`), including the default Claude Code subagent and model-discovery requirements. Fable 5.1 and Opus 5.5 remain the Native models.
 - Claude Native requires Claude Code 2.1.293 or newer; CI validates with Claude Code 2.1.296.
@@ -143,7 +143,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- Added grouped RouterLab Codex model catalogues: OpenAI GPT (`gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`), Open Source (`deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash`, `hy4-preview`, `kimi-k3`, `minimax-m3`, `qwen3.8-max`), and Trial (`deepseek-v4.1-trial`, `gemini-3.8-flash-trial`, `glm-5.3-flash-trial`, `MiniMax-M3-trial`, `qwen3.8-max-trial`).
+- Added grouped RouterLab Codex model catalogues: OpenAI GPT (Astra, `gpt-6-sol`, `gpt-6-luna`), Open Source (`deepseek-v4.1-flash`, `glm-5.3`, `glm-5.3-flash`, `hy4-preview`, `kimi-k3`, `minimax-m3`, `qwen3.8-max`), and Trial (`deepseek-v4.1-trial`, `gemini-3.8-flash-trial`, `glm-5.3-flash-trial`, `MiniMax-M3-trial`, `qwen3.8-max-trial`).
 - Added the RouterLab Trial strategy to Claude Code and OpenCode. Claude Code maps Trial models to Fable, Haiku, Sonnet, and Opus and fixes the subagent to `deepseek-v4.1-flash`.
 
 ### Changed
@@ -164,7 +164,7 @@ All notable changes to this project will be documented in this file.
 
 - Added OpenCode CLI routing through the RouterLab service selected by `--service`, with verified model discovery, model selection, and loopback proxy isolation.
 - Added wrapper interface localization for English, French, and German through `--lang`/`--language` or `SCIONOS_LANG`/`SCIONOS_LANGUAGE`.
-- Added the current RouterLab and RouterLab LLM model catalogues, including `gpt-6-astra`, `deepseek-v4.1-flash`, `gemini-3.8-flash`, `glm-5.3`, and `glm-5.3-flash` where authorized by the service.
+- Added the current RouterLab and RouterLab LLM model catalogues, including Astra, `deepseek-v4.1-flash`, `gemini-3.8-flash`, `glm-5.3`, and `glm-5.3-flash` where authorized by the service.
 - Added a neutral LLM availability notice and compact submenu keyboard help.
 
 ### Changed

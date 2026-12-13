@@ -172,7 +172,7 @@ test('Claude Code strategy mapping is service-aware', () => {
   });
   assert.equal(assessStrategyLaunch('claude-gpt', ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna'], 'routerlab').ready, true);
   assert.deepEqual(assessStrategyLaunch('claude-gpt', [
-    'claude-haiku-5-5', 'gpt-6-astra', 'gpt-6.1-sol', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna',
+    'claude-haiku-5-5', 'gpt-6.1-sol', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna',
   ], 'routerlab').missingModels, ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna']);
   assert.deepEqual(getStrategyEnvironment('open-source', 'routerlab'), {
     ANTHROPIC_DEFAULT_FABLE_MODEL: 'deepseek-v4.1-flash-1017',
@@ -229,7 +229,7 @@ test('Claude Code strategy mapping is service-aware', () => {
     ANTHROPIC_DEFAULT_HAIKU_MODEL: 'gpt-5.6-luna',
   });
   assert.deepEqual(getClaudeCodeStrategyEnvironment('claude-gpt', 'llm'), {
-    ANTHROPIC_DEFAULT_FABLE_MODEL: 'gpt-6-astra',
+    ANTHROPIC_DEFAULT_FABLE_MODEL: 'gpt-6.3-astra',
     ANTHROPIC_DEFAULT_OPUS_MODEL: 'gpt-5.6-sol',
     ANTHROPIC_DEFAULT_SONNET_MODEL: 'gpt-5.6-terra',
     ANTHROPIC_DEFAULT_HAIKU_MODEL: 'gpt-5.6-luna',
@@ -345,7 +345,7 @@ test('LLM Claude strategy is active and selects the requested native models', as
   assert.equal(claudeChoice.availability.level, 'unknown');
   assert.equal(claudeChoice.description, 'Fable => Claude Fable 5, Haiku => Claude Haiku 4.5, Opus => Claude Opus 5, Sonnet => Claude Sonnet 5. Select a subagent model at launch.');
   assert.equal(getAuthorizedClaudeCodeModels('llm').includes('claude-fable-5'), true);
-  assert.equal(getAuthorizedClaudeCodeModels('llm').includes('gpt-6-astra'), true);
+  assert.equal(getAuthorizedClaudeCodeModels('llm').includes('gpt-6.3-astra'), true);
   assert.equal(await chooseStrategy({
     serviceValue: 'llm',
     preferredStrategy: 'claude',
@@ -438,7 +438,7 @@ test('Claude Code strategy choices match guided launcher labels and readiness', 
     assert.equal(choices.some((choice) => choice.value === removedStrategy), false);
   }
   const llmGptChoice = getStrategyChoices([], 'llm').find((choice) => choice.value === 'claude-gpt');
-  assert.equal(llmGptChoice.description, 'Fable => GPT 6 Astra, Haiku => GPT 5.6 Luna, Sonnet => GPT 5.6 Terra, Opus => GPT 5.6 Sol. Select a subagent model at launch.');
+  assert.equal(llmGptChoice.description, 'Fable => GPT 6.3 Astra, Haiku => GPT 5.6 Luna, Sonnet => GPT 5.6 Terra, Opus => GPT 5.6 Sol. Select a subagent model at launch.');
   const diversChoice = getStrategyChoices([], 'llm').find((choice) => choice.value === 'divers');
   assert.equal(diversChoice.name, 'Divers');
   assert.equal(diversChoice.description, 'Fable => DeepSeek V4.1 Flash, Haiku => Gemini 3.8 Flash, Sonnet => GLM 5.3, Opus => GLM 5.3 Flash. Select a subagent model at launch.');
@@ -489,7 +489,7 @@ test('Claude Code strategy choices match guided launcher labels and readiness', 
     'glm-5.3',
   ], 'llm').ready, false);
   assert.equal(assessStrategyLaunch('claude-gpt', [
-    'gpt-6-astra',
+    'gpt-6.3-astra',
     'gpt-5.6-sol',
     'gpt-5.6-terra',
     'gpt-5.6-luna',

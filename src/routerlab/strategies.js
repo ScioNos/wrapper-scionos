@@ -295,9 +295,9 @@ const LLM_STRATEGY_OVERRIDES = {
     }),
   },
   'claude-gpt': {
-    description: 'Fable => GPT 6 Astra, Haiku => GPT 5.6 Luna, Sonnet => GPT 5.6 Terra, Opus => GPT 5.6 Sol. Select a subagent model at launch.',
-    selectionDescription: 'Fable => GPT 6 Astra, Haiku => GPT 5.6 Luna, Sonnet => GPT 5.6 Terra, Opus => GPT 5.6 Sol. Select a subagent model at launch.',
-    requiredModels: ['gpt-6-astra', 'gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol'],
+    description: 'Fable => GPT 6.3 Astra, Haiku => GPT 5.6 Luna, Sonnet => GPT 5.6 Terra, Opus => GPT 5.6 Sol. Select a subagent model at launch.',
+    selectionDescription: 'Fable => GPT 6.3 Astra, Haiku => GPT 5.6 Luna, Sonnet => GPT 5.6 Terra, Opus => GPT 5.6 Sol. Select a subagent model at launch.',
+    requiredModels: ['gpt-6.3-astra', 'gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol'],
     allowSubagentOverride: false,
     environment: createModelEnvironment({
       opus: 'gpt-5.6-sol',
@@ -305,7 +305,7 @@ const LLM_STRATEGY_OVERRIDES = {
       haiku: 'gpt-5.6-luna',
     }),
     claudeCodeEnvironment: {
-      ANTHROPIC_DEFAULT_FABLE_MODEL: 'gpt-6-astra',
+      ANTHROPIC_DEFAULT_FABLE_MODEL: 'gpt-6.3-astra',
       ...createModelEnvironment({
         opus: 'gpt-5.6-sol',
         sonnet: 'gpt-5.6-terra',

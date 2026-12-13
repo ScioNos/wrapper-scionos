@@ -473,7 +473,7 @@ test('starting the Desktop proxy updates a managed profile with previous model r
   };
   const previousRoutes = [
     { routeId: 'aws-claude-haiku-5.5', upstreamModel: 'aws-claude-haiku-5.5', labelOverride: 'aws-claude-haiku-5.5' },
-    { routeId: 'claude-6.2-astra', upstreamModel: 'gpt-6.2-astra', labelOverride: 'gpt-6.2-astra' },
+    { routeId: 'claude-6.3-astra', upstreamModel: 'gpt-6.3-astra', labelOverride: 'gpt-6.3-astra' },
     { routeId: 'claude-6.1-sol', upstreamModel: 'gpt-6.1-sol', labelOverride: 'gpt-6.1-sol' },
     { routeId: 'claude-wen3.8-max', upstreamModel: 'qwen3.8-max', labelOverride: 'qwen3.8-max' },
     { routeId: 'claude-fable-5-open-source', upstreamModel: 'deepseek-v4.1-flash', labelOverride: 'Open Source - deepseek-v4.1-flash' },

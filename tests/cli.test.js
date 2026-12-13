@@ -443,7 +443,7 @@ test('implicit launch rejects command and option typos', async () => {
   await assert.rejects(() => main(['--servcie', 'llm']), /Unknown option\(s\): --servcie/);
 });
 
-test('paused llm service is refused with a clear message, auth status still works', async () => {
+test('paused llm service rejects launches and diagnostics with localized usage errors', async () => {
   await assert.rejects(
     main(['opencode', '--service', 'llm', '--lang', 'fr']),
     /temporairement en pause/,
@@ -452,4 +452,21 @@ test('paused llm service is refused with a clear message, auth status still work
     main(['--service', 'llm', '--lang', 'en']),
     /temporarily paused/,
   );
+  for (const args of [['--service', 'llm', 'doctor'], ['doctor', '--service', 'llm']]) {
+    await assert.rejects(main([...args, '--lang', 'de', '--json']), {
+      exitCode: 2, code: 'invalid_usage', message: /vorübergehend pausiert.*--service routerlab/,
+    });
+  }
+});
+
+test('paused llm service still permits auth status and logout previews', async (t) => {
+  const log = t.mock.method(console, 'log', () => {});
+  await main(['auth', 'status', '--service', 'llm', '--json']);
+  await main(['--service', 'llm', 'auth', 'logout', '--dry-run', '--json']);
+  const reports = log.mock.calls.map(call => JSON.parse(call.arguments[0]));
+  assert.deepEqual(reports.map(r => [r.ok, r.command, r.data.service]), [
+    [true, 'auth:status', 'llm'],
+    [true, 'auth:logout', 'llm'],
+  ]);
+  assert.equal(reports[1].data.dryRun, true);
 });

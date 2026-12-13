@@ -95,12 +95,12 @@ jobs:
               const report = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
               assert.equal(report.command, "doctor");
               assert.equal(report.ok, false);
-              assert.equal(report.data.token.service, "llm");
+              assert.equal(report.data.token.service, "routerlab");
               assert.equal(report.data.token.present, false);
             ' <<< "$report"
           }
-          check_doctor_without_token --service llm doctor
-          check_doctor_without_token doctor --service llm
+          check_doctor_without_token --service routerlab doctor
+          check_doctor_without_token doctor --service routerlab
           "$PREFIX/node_modules/.bin/scionos" --service routerlab --version
           npx --yes --package "./$TARBALL" wrapper-scionos --version
           npx --yes --package "./$TARBALL" wrapper-scionos --service llm --version

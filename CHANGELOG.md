@@ -2,11 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 8.1.3 - 2026-12-13
+
+### Fixed
+
+- Return exit code 1 and `ok: false` when `auth test` or `strategies` reports an invalid token, when `auth logout` fails to delete a stored token, or when `doctor` detects a missing token or a required migration.
 
 ### Changed
 
-- Update RouterLab's OpenAI GPT family and Special strategy to `gpt-6.3-astra` (GPT 6.3 Astra) for Fable; GPT 6.2 Sol, GPT 6.1 Terra and GPT 6 Luna are unchanged. The `llm` service also uses `gpt-6.3-astra`.
+- Use GPT 6.3 Astra (`gpt-6.3-astra`) for Fable on RouterLab and LLM, including RouterLab's Special strategy. Sol, Terra and Luna keep their existing versions.
 
 ## 8.1.2 - 2026-12-10
 

@@ -1,4 +1,4 @@
-# Technische Referenz — wrapper-scioNos 8.1.2
+# Technische Referenz — wrapper-scioNos 8.1.3
 
 
 [Zurück zur Einstiegsanleitung](../README.de.md)
@@ -30,17 +30,17 @@ Der Dienst wird vor dem Öffnen des Menüs einmal ausgewählt und bleibt währen
 
 ## Weitere Installationswege
 
-Installieren Sie das Paket in Version 8.1.2 global und öffnen Sie die Konsole:
+Installieren Sie das Paket in Version 8.1.3 global und öffnen Sie die Konsole:
 
 ```bash
-npm install -g wrapper-scionos@8.1.2
+npm install -g wrapper-scionos@8.1.3
 wrapper-scionos --service routerlab --lang de
 ```
 
-Für das GitHub-Archiv laden Sie [wrapper-scionos-8.1.2.tgz](https://github.com/ScioNos/wrapper-scionos/releases/download/v8.1.2/wrapper-scionos-8.1.2.tgz) herunter, öffnen ein Terminal in dessen Verzeichnis und führen aus:
+Für das GitHub-Archiv laden Sie [wrapper-scionos-8.1.3.tgz](https://github.com/ScioNos/wrapper-scionos/releases/download/v8.1.3/wrapper-scionos-8.1.3.tgz) herunter, öffnen ein Terminal in dessen Verzeichnis und führen aus:
 
 ```bash
-npx --prefix . --yes --package ./wrapper-scionos-8.1.2.tgz wrapper-scionos --service routerlab --lang de
+npx --prefix . --yes --package ./wrapper-scionos-8.1.3.tgz wrapper-scionos --service routerlab --lang de
 ```
 
 Um den Wrapper aus den Quellen zu starten, führen Sie `npm ci` und `npm start` im Stammverzeichnis des Repositorys aus. Die installierten Befehle `wrapper-scionos` und `scionos` sind gleichwertig.
@@ -282,7 +282,7 @@ Ein lokales, noch nicht veröffentlichtes Paket testen:
 
 ```bash
 npm pack
-npx --prefix . --yes --package ./wrapper-scionos-8.1.2.tgz wrapper-scionos
+npx --prefix . --yes --package ./wrapper-scionos-8.1.3.tgz wrapper-scionos
 ```
 
 ## Lizenz

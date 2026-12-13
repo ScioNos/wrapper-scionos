@@ -1,4 +1,4 @@
-# Technical reference — wrapper-scioNos 8.1.2
+# Technical reference — wrapper-scioNos 8.1.3
 
 
 [Back to the getting-started README](../README.md)
@@ -30,17 +30,17 @@ The service is selected once, before the menu opens, and remains fixed for the s
 
 ## Other installation methods
 
-Install the 8.1.2 package globally, then open its console:
+Install the 8.1.3 package globally, then open its console:
 
 ```bash
-npm install -g wrapper-scionos@8.1.2
+npm install -g wrapper-scionos@8.1.3
 wrapper-scionos --service routerlab --lang en
 ```
 
-To use the GitHub archive, download [wrapper-scionos-8.1.2.tgz](https://github.com/ScioNos/wrapper-scionos/releases/download/v8.1.2/wrapper-scionos-8.1.2.tgz), open a terminal in its directory, and run:
+To use the GitHub archive, download [wrapper-scionos-8.1.3.tgz](https://github.com/ScioNos/wrapper-scionos/releases/download/v8.1.3/wrapper-scionos-8.1.3.tgz), open a terminal in its directory, and run:
 
 ```bash
-npx --prefix . --yes --package ./wrapper-scionos-8.1.2.tgz wrapper-scionos --service routerlab --lang en
+npx --prefix . --yes --package ./wrapper-scionos-8.1.3.tgz wrapper-scionos --service routerlab --lang en
 ```
 
 To run from source, use `npm ci` and `npm start` from the repository root. The installed commands `wrapper-scionos` and `scionos` are equivalent.
@@ -294,7 +294,7 @@ The real-client smoke tests use loopback-only fake services and do not contact R
 
 ```bash
 npm pack
-npx --prefix . --yes --package ./wrapper-scionos-8.1.2.tgz wrapper-scionos
+npx --prefix . --yes --package ./wrapper-scionos-8.1.3.tgz wrapper-scionos
 ```
 
 ## License
